@@ -45,6 +45,7 @@ function icon(string $name, string $class = 'h-6 w-6'): string
         'home' => '<path d="M4 11 12 4l8 7M6 10v9a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-9"/>',
         'leaf' => '<path d="M5 19c0-8 6-13 14-13 0 8-5 14-13 14-1 0-1-1-1-1Z"/><path d="M5 19c3-4 6-6 9-7"/>',
         'star' => '<path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9L12 3Z"/>',
+        'star-fill' => '<path d="m12 3 2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8-4.3-4.1 5.9-.9L12 3Z" fill="currentColor" stroke="none"/>',
     ];
 
     $body = $paths[$name] ?? $paths['check'];

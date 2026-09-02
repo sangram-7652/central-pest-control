@@ -306,7 +306,9 @@ if (!$customerReviews && ($_GET['reviews'] ?? '') === 'demo') {
               <?php if (!empty($r['rating']) && is_numeric($r['rating'])): ?>
                 <div class="mt-3 flex gap-0.5" aria-label="<?= e((string) (int) $r['rating']) ?> out of 5">
                   <?php for ($s = 0; $s < 5; $s++): ?>
-                    <?= icon('star', 'h-4 w-4 ' . ($s < (int) $r['rating'] ? 'text-brand-amber' : 'text-line')) ?>
+                    <?= $s < (int) $r['rating']
+                        ? icon('star-fill', 'h-4 w-4 text-brand-amber')
+                        : icon('star', 'h-4 w-4 text-line') ?>
                   <?php endfor; ?>
                 </div>
               <?php endif; ?>
