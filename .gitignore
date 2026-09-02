@@ -5,9 +5,10 @@ npm-debug.log*
 # Generated static demo build (run: php index.php > dist/index.html)
 /dist/
 
-# Runtime data
+# Runtime data — ignore lead submissions, keep source data files
 /data/*
 !/data/.gitignore
+!/data/reviews.php
 
 # OS / editor
 .DS_Store

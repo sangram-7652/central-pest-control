@@ -92,8 +92,21 @@ sees a success message (they are also always shown the phone number).
 ## Editing business info
 
 Everything lives in **`includes/config.php`** — phone, WhatsApp, email, address,
-services, FAQs, process steps, Jodhpur areas, SEO strings. Nothing is duplicated
+services, FAQs, process steps, Jodhpur areas, SEO strings, and the approved
+business claims (`EXPERIENCE_LABEL` "35+ Years Experience", `SINCE_LABEL`
+"Since 1993", `GUARANTEE_LABEL` "Guaranteed Service"). Nothing is duplicated
 across templates.
+
+## Customer reviews
+
+Reviews live in **`data/reviews.php`**. The section renders on the page either way:
+
+- **No verified reviews** (default): a neutral "we're gathering feedback" panel —
+  **no placeholder or fabricated testimonials are ever shown to visitors.**
+- **Real reviews added**: paste them into the `reviews` array and set
+  `'published' => true`. Star ratings only appear when a real `rating` is set.
+  `Review` / `AggregateRating` schema is intentionally **not** emitted (no verified
+  rating data yet).
 
 ## The logo
 

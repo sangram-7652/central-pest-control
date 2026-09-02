@@ -21,10 +21,14 @@ $footerLinks = [
     <div>
       <div class="flex items-center gap-3">
         <img src="/assets/images/logo.png" alt="<?= e(BUSINESS_NAME) ?> logo" width="48" height="48" class="h-12 w-12" loading="lazy" decoding="async">
-        <span class="font-display font-extrabold text-white text-lg tracking-tight">Central Pest Control <span class="text-brand-amber">(India)</span></span>
+        <span class="leading-tight">
+          <span class="block font-display font-extrabold text-white text-lg tracking-tight">Central Pest Control <span class="text-brand-amber">(India)</span></span>
+          <span class="block text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-brand-amber"><?= e(EXPERIENCE_LABEL) ?> &middot; <?= e(SINCE_LABEL) ?></span>
+        </span>
       </div>
       <p class="mt-4 text-sm leading-relaxed max-w-sm">
-        Pest control service for homes, offices and commercial spaces across Jodhpur, Rajasthan. Contact us for pest control assistance, inspection and treatment.
+        Professional pest control for homes, offices and commercial properties across Jodhpur, Rajasthan,
+        since 1993. Contact us for pest control assistance, inspection and treatment.
       </p>
       <div class="mt-5 flex gap-2">
         <a href="<?= e(tel_link()) ?>" class="btn btn-primary !min-h-[2.75rem]"><?= icon('phone', 'h-4 w-4') ?>Call</a>

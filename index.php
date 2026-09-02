@@ -12,20 +12,27 @@ require __DIR__ . '/includes/header.php';
 
 <!-- 3. HERO -->
 <section id="home" class="sun-wash relative overflow-hidden">
-  <div class="container-page grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] gap-12 lg:gap-16 items-center pt-14 pb-16 lg:pt-20 lg:pb-24">
+  <div class="container-page grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-14 items-center pt-14 pb-16 lg:pt-20 lg:pb-24">
     <div>
-      <p class="eyebrow hero-rise" style="animation-delay:.05s"><?= ray_mark() ?> Professional Pest Control in Jodhpur</p>
+      <p class="hero-rise inline-flex items-center gap-2 rounded-full border border-brand-red/25 bg-brand-red-50 pl-2 pr-3.5 py-1.5" style="animation-delay:.05s">
+        <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-red text-white"><?= icon('award', 'h-3.5 w-3.5') ?></span>
+        <span class="text-[0.78rem] font-bold uppercase tracking-[0.1em] text-brand-red"><?= e(EXPERIENCE_LABEL) ?> &bull; <?= e(SINCE_LABEL) ?></span>
+      </p>
 
-      <h1 class="hero-rise mt-5 text-[2.35rem] leading-[1.08] sm:text-5xl lg:text-[3.75rem] lg:leading-[1.05]" style="animation-delay:.12s">
-        Protect Your Home &amp; Business From Pests
+      <h1 class="hero-rise mt-5 text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-[3.6rem] lg:leading-[1.05]" style="animation-delay:.12s">
+        Professional Pest Control in Jodhpur
       </h1>
 
-      <p class="hero-rise mt-5 text-[1.05rem] sm:text-lg leading-relaxed text-muted max-w-xl" style="animation-delay:.19s">
-        Professional pest control solutions for homes, offices and commercial spaces across Jodhpur.
+      <p class="hero-rise mt-4 text-[1.05rem] sm:text-lg font-semibold text-ink" style="animation-delay:.17s">
+        Fast Response <span class="text-brand-amber">&bull;</span> Expert Treatment <span class="text-brand-amber">&bull;</span> Residential &amp; Commercial
+      </p>
+
+      <p class="hero-rise mt-4 text-[0.98rem] sm:text-[1.05rem] leading-relaxed text-muted max-w-xl" style="animation-delay:.22s">
+        Professional pest control solutions for homes, offices and commercial properties in Jodhpur.
         Contact <?= e(BUSINESS_NAME) ?> for pest control assistance and inspection.
       </p>
 
-      <div class="hero-rise mt-8 flex flex-col sm:flex-row flex-wrap gap-3" style="animation-delay:.26s">
+      <div class="hero-rise mt-7 flex flex-col sm:flex-row flex-wrap gap-3" style="animation-delay:.28s">
         <a href="#lead-form" class="btn btn-primary" data-cta="hero-inspection">
           <?= icon('search', 'h-4 w-4') ?> Get Free Inspection
         </a>
@@ -33,22 +40,24 @@ require __DIR__ . '/includes/header.php';
           <?= icon('phone', 'h-4 w-4') ?> Call <?= e(PHONE_DISPLAY) ?>
         </a>
         <a href="<?= e(wa_link(WHATSAPP_TEXT)) ?>" target="_blank" rel="noopener" class="btn btn-wa" data-cta="hero-wa">
-          <?= icon('whatsapp', 'h-4 w-4') ?> WhatsApp Us
+          <?= icon('whatsapp', 'h-4 w-4') ?> WhatsApp Now
         </a>
       </div>
 
-      <p class="hero-rise mt-6 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-sm font-medium text-ink/70" style="animation-delay:.32s">
-        <span class="inline-flex items-center gap-1.5"><?= icon('check', 'h-4 w-4 text-brand-red') ?> Residential</span>
-        <span class="h-1 w-1 rounded-full bg-ink/25"></span>
-        <span class="inline-flex items-center gap-1.5"><?= icon('check', 'h-4 w-4 text-brand-red') ?> Commercial</span>
-        <span class="h-1 w-1 rounded-full bg-ink/25"></span>
-        <span class="inline-flex items-center gap-1.5"><?= icon('pin', 'h-4 w-4 text-brand-red') ?> Jodhpur</span>
-      </p>
+      <ul class="hero-rise mt-6 flex flex-wrap gap-2" style="animation-delay:.34s">
+        <?php foreach ([[EXPERIENCE_LABEL, 'award'], [SINCE_LABEL, 'calendar'], [GUARANTEE_LABEL, 'badge']] as [$label, $ic]): ?>
+          <li class="inline-flex items-center gap-1.5 rounded-lg border border-line bg-white px-2.5 py-1.5 shadow-sm">
+            <?= icon($ic, 'h-3.5 w-3.5 text-brand-amber shrink-0') ?>
+            <span class="text-[0.78rem] font-semibold text-ink whitespace-nowrap"><?= e($label) ?></span>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+      <p class="hero-rise mt-2 text-xs text-muted" style="animation-delay:.36s"><?= e(GUARANTEE_NOTE) ?></p>
     </div>
 
     <div class="hero-rise relative" style="animation-delay:.2s">
       <div class="bracket relative">
-        <div class="overflow-hidden rounded-xl2 border border-line aspect-[4/3] sm:aspect-[16/11] lg:aspect-[10/11]">
+        <div class="overflow-hidden rounded-xl2 border border-line aspect-[16/10] sm:aspect-[16/11] lg:aspect-[10/11]">
           <?= pic('hero-technician', 'Pest control technician treating the exterior of a home in Jodhpur', 1280, 1120, 'w-full h-full object-cover', true) ?>
         </div>
       </div>
@@ -64,26 +73,93 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- 4. TRUST / USP BAR -->
-<section class="bg-soft border-y border-line" aria-label="Why work with us">
-  <ul class="container-page grid grid-cols-2 lg:grid-cols-4 gap-x-4 sm:gap-x-6 gap-y-4 py-6">
+<section class="bg-soft border-y border-line" aria-label="What you can rely on">
+  <ul class="container-page grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-3 xl:grid-cols-6 gap-x-4 gap-y-1 py-4">
     <?php
     $usp = [
-        ['Professional Service', 'shield'],
-        ['Safe &amp; Targeted Treatment', 'target'],
-        ['Fast Response', 'bolt'],
-        ['Residential &amp; Commercial', 'building'],
+        ['35+ Years Experience', 'award',    true],
+        ['Since 1993',           'calendar', true],
+        ['Fast Response',        'bolt',     false],
+        ['Expert Treatment',     'shield',   false],
+        ['Residential &amp; Commercial', 'building', false],
+        ['Guaranteed Service',   'badge',    false],
     ];
-    foreach ($usp as [$label, $ic]): ?>
-      <li class="flex items-center gap-3 lg:justify-center">
-        <span class="icon-tile !w-10 !h-10 shrink-0"><?= icon($ic, 'h-5 w-5') ?></span>
-        <span class="text-sm font-semibold text-ink leading-tight"><?= $label ?></span>
+    foreach ($usp as [$label, $ic, $featured]): ?>
+      <li class="flex flex-col items-center text-center gap-2 px-2 py-4">
+        <span class="inline-flex h-11 w-11 items-center justify-center rounded-xl <?= $featured ? 'bg-brand-red text-white shadow-sm' : 'bg-brand-amber-100 text-brand-amber-600' ?>">
+          <?= icon($ic, 'h-5 w-5') ?>
+        </span>
+        <span class="text-[0.82rem] font-semibold leading-snug <?= $featured ? 'text-brand-red' : 'text-ink' ?>"><?= $label ?></span>
       </li>
     <?php endforeach; ?>
   </ul>
 </section>
 
-<!-- 5. PROBLEM / SOLUTION -->
+<!-- 5. ABOUT / EXPERIENCE -->
 <section id="about" class="section">
+  <div class="container-page grid grid-cols-1 lg:grid-cols-[1.1fr_0.9fr] gap-12 lg:gap-16 items-center">
+    <div class="reveal">
+      <p class="eyebrow"><?= ray_mark() ?> About us</p>
+      <h2 class="mt-4 text-3xl sm:text-4xl leading-tight">35+ Years of Pest Control Experience</h2>
+      <p class="mt-4 text-[1.05rem] font-medium text-ink leading-relaxed">
+        Since 1993, <?= e(BUSINESS_NAME) ?> has been serving customers with professional pest control
+        solutions in Jodhpur.
+      </p>
+      <p class="mt-4 text-muted leading-relaxed">
+        Over three decades of work in the same city means we have seen how pests behave in Jodhpur homes,
+        shops and offices &mdash; the seasons they show up in, the places they hide, and what it takes to
+        bring an infestation under control. We handle each job the same way: understand the pest, treat where
+        it is active, and explain what to expect.
+      </p>
+      <p class="mt-4 text-muted leading-relaxed">
+        From a single flat to a full commercial property, you deal with the same local team from the first
+        call through to follow-up.
+      </p>
+
+      <ul class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+        <?php foreach ([
+            '35+ Years Experience',
+            'Since 1993',
+            'Residential & Commercial Pest Control',
+            'Professional Treatment',
+            'Local Jodhpur Service',
+        ] as $point): ?>
+          <li class="flex items-center gap-2.5">
+            <span class="inline-flex h-6 w-6 items-center justify-center rounded-full bg-brand-red-50 text-brand-red shrink-0"><?= icon('check', 'h-3.5 w-3.5') ?></span>
+            <span class="text-sm font-semibold text-ink"><?= e($point) ?></span>
+          </li>
+        <?php endforeach; ?>
+      </ul>
+
+      <a href="#lead-form" class="link-cta mt-7" data-cta="about-inspection">
+        Get a Free Inspection <?= icon('arrow', 'h-4 w-4') ?>
+      </a>
+    </div>
+
+    <div class="reveal">
+      <div class="rounded-xl2 border border-line bg-soft p-8 sm:p-10 text-center">
+        <p class="font-display font-extrabold text-brand-red leading-none text-[4.5rem] sm:text-[5.5rem]"><?= e(EXPERIENCE_YEARS) ?></p>
+        <p class="mt-1 text-lg font-bold text-ink">Years of pest control experience</p>
+        <p class="mt-1 text-sm text-muted">Serving homes &amp; businesses in Jodhpur since <?= e(FOUNDED_YEAR) ?></p>
+        <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+          <?php foreach ([['Local', 'Jodhpur'], ['Homes', '& business'], ['Guaranteed', 'service']] as [$a, $b]): ?>
+            <div class="rounded-lg bg-white border border-line py-3">
+              <p class="text-sm font-bold text-ink"><?= e($a) ?></p>
+              <p class="text-[0.7rem] text-muted"><?= e($b) ?></p>
+            </div>
+          <?php endforeach; ?>
+        </div>
+        <div class="mt-6 flex flex-col sm:flex-row gap-2.5">
+          <a href="<?= e(tel_link()) ?>" class="btn btn-primary flex-1" data-cta="about-call"><?= icon('phone', 'h-4 w-4') ?> Call Now</a>
+          <a href="<?= e(wa_link(WHATSAPP_TEXT)) ?>" target="_blank" rel="noopener" class="btn btn-wa flex-1" data-cta="about-wa"><?= icon('whatsapp', 'h-4 w-4') ?> WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PROBLEM / SOLUTION -->
+<section id="pest-problems" class="section border-t border-line">
   <div class="container-page grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
     <div class="reveal relative order-2 lg:order-1">
       <div class="overflow-hidden rounded-xl2 border border-line">
@@ -152,9 +228,17 @@ require __DIR__ . '/includes/header.php';
       <?php endforeach; ?>
     </div>
 
-    <p class="mt-8 text-sm text-muted">
-      Not sure which applies? <a href="<?= e(wa_link(WHATSAPP_TEXT)) ?>" target="_blank" rel="noopener" class="font-semibold text-brand-red hover:underline">Message us on WhatsApp</a> and describe what you are seeing.
-    </p>
+    <div class="reveal mt-12 rounded-xl2 border border-line bg-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div>
+        <h3 class="text-xl font-bold text-ink">Need Pest Control Help?</h3>
+        <p class="mt-1.5 text-sm text-muted">Tell us the pest and your property type &mdash; we'll help you with the next step.</p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+        <a href="<?= e(tel_link()) ?>" class="btn btn-primary" data-cta="services-call"><?= icon('phone', 'h-4 w-4') ?> Call Now</a>
+        <a href="<?= e(wa_link(WHATSAPP_TEXT)) ?>" target="_blank" rel="noopener" class="btn btn-wa" data-cta="services-wa"><?= icon('whatsapp', 'h-4 w-4') ?> WhatsApp Now</a>
+        <a href="#lead-form" class="btn btn-outline" data-cta="services-inspection"><?= icon('search', 'h-4 w-4') ?> Get Free Inspection</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -181,7 +265,74 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- 8. WHY CHOOSE US -->
+<!-- 9. REVIEWS -->
+<?php $customerReviews = published_reviews(); ?>
+<section id="reviews" class="section border-t border-line">
+  <div class="container-page">
+    <div class="reveal max-w-2xl">
+      <p class="eyebrow"><?= ray_mark() ?> Reviews</p>
+      <h2 class="mt-4 text-3xl sm:text-4xl leading-tight">What Our Customers Say</h2>
+      <p class="mt-4 text-muted leading-relaxed">
+        See what customers have to say about their experience with <?= e(BUSINESS_NAME) ?>.
+      </p>
+    </div>
+
+    <?php if ($customerReviews): ?>
+      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
+        <?php foreach ($customerReviews as $i => $r): ?>
+          <figure class="card reveal p-6 flex flex-col" style="transition-delay:<?= $i * 40 ?>ms">
+            <span class="text-brand-amber"><?= icon('quote', 'h-7 w-7') ?></span>
+            <?php if (!empty($r['rating']) && is_numeric($r['rating'])): ?>
+              <div class="mt-3 flex gap-0.5" aria-label="<?= e((string) (int) $r['rating']) ?> out of 5">
+                <?php for ($s = 0; $s < 5; $s++): ?>
+                  <?= icon('star', 'h-4 w-4 ' . ($s < (int) $r['rating'] ? 'text-brand-amber' : 'text-line')) ?>
+                <?php endfor; ?>
+              </div>
+            <?php endif; ?>
+            <blockquote class="mt-3 text-sm text-ink/90 leading-relaxed grow">&ldquo;<?= e($r['text']) ?>&rdquo;</blockquote>
+            <figcaption class="mt-4 pt-4 border-t border-line">
+              <span class="block text-sm font-bold text-ink"><?= e($r['name']) ?></span>
+              <?php if (!empty($r['location'])): ?>
+                <span class="block text-xs text-muted"><?= e($r['location']) ?></span>
+              <?php endif; ?>
+              <?php if (!empty($r['source'])): ?>
+                <span class="mt-1 inline-block text-[0.7rem] font-semibold uppercase tracking-wide text-muted">via <?= e($r['source']) ?></span>
+              <?php endif; ?>
+            </figcaption>
+          </figure>
+        <?php endforeach; ?>
+      </div>
+    <?php else: ?>
+      <div class="reveal mt-12 rounded-xl2 border border-line bg-soft p-8 sm:p-12 text-center max-w-3xl mx-auto">
+        <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white border border-line text-brand-amber"><?= icon('quote', 'h-6 w-6') ?></span>
+        <h3 class="mt-4 text-xl font-bold text-ink">We're gathering customer feedback</h3>
+        <p class="mt-2 text-muted leading-relaxed">
+          We're collecting reviews from customers we've helped across Jodhpur. If we've carried out pest
+          control for you, we'd genuinely appreciate a few words about your experience.
+        </p>
+        <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+          <a href="<?= e(wa_link('Hi Central Pest Control, I would like to share feedback about your pest control service.')) ?>" target="_blank" rel="noopener" class="btn btn-wa" data-cta="reviews-share">
+            <?= icon('whatsapp', 'h-4 w-4') ?> Share Your Experience
+          </a>
+          <a href="<?= e(tel_link()) ?>" class="btn btn-outline" data-cta="reviews-call">
+            <?= icon('phone', 'h-4 w-4') ?> Call <?= e(PHONE_DISPLAY) ?>
+          </a>
+        </div>
+        <!--
+          To publish real reviews: add them to data/reviews.php and set
+          'published' => true. No placeholder testimonials are shown to visitors.
+        -->
+      </div>
+    <?php endif; ?>
+
+    <div class="reveal mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
+      <p class="text-sm font-semibold text-ink"><?= e(TRUST_STRIP_LINE) ?></p>
+      <a href="#lead-form" class="link-cta text-sm" data-cta="reviews-inspection">Get a Free Inspection <?= icon('arrow', 'h-4 w-4') ?></a>
+    </div>
+  </div>
+</section>
+
+<!-- 10. WHY CHOOSE US -->
 <section id="why" class="section bg-soft border-y border-line">
   <div class="container-page">
     <div class="reveal max-w-2xl">
@@ -190,10 +341,10 @@ require __DIR__ . '/includes/header.php';
     </div>
 
     <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-      <?php foreach (WHY_POINTS as $i => $w): ?>
-        <div class="card reveal p-6" style="transition-delay:<?= $i * 40 ?>ms">
-          <span class="icon-tile"><?= icon($w['icon'], 'h-6 w-6') ?></span>
-          <h3 class="mt-4 text-lg font-bold text-ink"><?= e($w['title']) ?></h3>
+      <?php foreach (WHY_POINTS as $i => $w): $featured = !empty($w['featured']); ?>
+        <div class="card reveal p-6 <?= $featured ? 'border-brand-red/30 bg-brand-red-50/40' : '' ?>" style="transition-delay:<?= $i * 40 ?>ms">
+          <span class="icon-tile <?= $featured ? '!bg-brand-red !text-white' : '' ?>"><?= icon($w['icon'], 'h-6 w-6') ?></span>
+          <h3 class="mt-4 text-lg font-bold <?= $featured ? 'text-brand-red' : 'text-ink' ?>"><?= e($w['title']) ?></h3>
           <p class="mt-2 text-sm text-muted leading-relaxed"><?= e($w['desc']) ?></p>
         </div>
       <?php endforeach; ?>
@@ -419,21 +570,28 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- 13. DIRECT CONTACT CTA -->
+<!-- 15. DIRECT CONTACT CTA -->
 <section class="relative overflow-hidden bg-brand-red text-white">
   <div class="absolute -right-16 -top-16 h-72 w-72 rounded-full bg-brand-amber/25 blur-2xl" aria-hidden="true"></div>
-  <div class="container-page relative py-14 lg:py-20 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-    <div class="max-w-xl">
-      <h2 class="text-3xl sm:text-4xl text-white leading-tight">Have a Pest Problem? Let's Fix It.</h2>
+  <div class="container-page relative py-14 lg:py-18 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] items-center gap-8 lg:gap-12">
+    <div class="max-w-2xl">
+      <h2 class="text-3xl sm:text-4xl text-white leading-tight">Have a Pest Problem? Trust 35+ Years of Experience.</h2>
       <p class="mt-3 text-white/85 leading-relaxed">
-        Call or WhatsApp <?= e(BUSINESS_NAME) ?> for pest control assistance in Jodhpur.
+        Since 1993, <?= e(BUSINESS_NAME) ?> has been providing pest control assistance for homes and
+        businesses in Jodhpur.
+      </p>
+      <p class="mt-4 inline-flex items-center gap-2 rounded-lg bg-white/10 px-3 py-1.5 text-[0.8rem] font-semibold tracking-wide">
+        <?= icon('badge', 'h-4 w-4 text-brand-amber') ?> <?= e(TRUST_STRIP_LINE) ?>
       </p>
     </div>
-    <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-      <a href="<?= e(tel_link()) ?>" class="btn bg-white text-brand-red hover:bg-white/90" data-cta="cta-call">
-        <?= icon('phone', 'h-5 w-5') ?> Call Now &middot; <?= e(PHONE_DISPLAY) ?>
+    <div class="flex flex-col gap-3 shrink-0 w-full sm:max-w-xs lg:ml-auto">
+      <a href="#lead-form" class="btn bg-white text-brand-red hover:bg-white/90 w-full" data-cta="cta-inspection">
+        <?= icon('search', 'h-5 w-5') ?> Get Free Inspection
       </a>
-      <a href="<?= e(wa_link(WHATSAPP_TEXT)) ?>" target="_blank" rel="noopener" class="btn bg-ink text-white hover:bg-ink-2" data-cta="cta-wa">
+      <a href="<?= e(tel_link()) ?>" class="btn border border-white/60 bg-transparent text-white hover:bg-white/10 w-full" data-cta="cta-call">
+        <?= icon('phone', 'h-5 w-5') ?> Call <?= e(PHONE_DISPLAY) ?>
+      </a>
+      <a href="<?= e(wa_link(WHATSAPP_TEXT)) ?>" target="_blank" rel="noopener" class="btn bg-ink text-white hover:bg-ink-2 w-full" data-cta="cta-wa">
         <?= icon('whatsapp', 'h-5 w-5') ?> WhatsApp Now
       </a>
     </div>

@@ -1,2 +1,4 @@
+# Ignore runtime data (lead submissions) but keep source data files
 *
 !.gitignore
+!reviews.php

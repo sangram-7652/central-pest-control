@@ -30,12 +30,24 @@ const SERVICE_AREA         = 'Jodhpur, Rajasthan';
 const SERVICE_AREA_TAGLINE = 'Serving Jodhpur & Nearby Areas';
 
 // ----------------------------------------------------------------------------
+// Approved business claims (confirmed by the client — safe to display)
+// ----------------------------------------------------------------------------
+const FOUNDED_YEAR       = '1993';
+const EXPERIENCE_LABEL   = '35+ Years Experience';
+const SINCE_LABEL        = 'Since 1993';
+const EXPERIENCE_YEARS   = '35+';                 // for the large stat display
+const GUARANTEE_LABEL    = 'Guaranteed Service';
+const GUARANTEE_NOTE     = 'Service backed by our commitment to quality.';
+const HERO_VALUE_LINE    = 'Fast Response · Expert Treatment · Residential & Commercial';
+const TRUST_STRIP_LINE   = '35+ Years Experience · Since 1993 · Guaranteed Service';
+
+// ----------------------------------------------------------------------------
 // Site / SEO
 // ----------------------------------------------------------------------------
 // Set this to the real deployed domain once known (used for canonical + OG).
 const SITE_URL             = 'https://centralpestcontrolindia.com';
-const SITE_TITLE           = 'Pest Control in Jodhpur | Central Pest Control (India)';
-const SITE_DESCRIPTION     = 'Professional pest control services in Jodhpur for homes and businesses. Contact Central Pest Control (India) for pest control assistance, inspection and treatment.';
+const SITE_TITLE           = 'Professional Pest Control in Jodhpur | Central Pest Control (India)';
+const SITE_DESCRIPTION     = 'Professional pest control services in Jodhpur from Central Pest Control (India), serving customers since 1993 with 35+ years of experience. Residential and commercial pest control services.';
 const OG_IMAGE             = '/assets/images/og-image.jpg';
 
 const COPYRIGHT_YEAR       = '2026';
@@ -103,6 +115,30 @@ function site_url(string $path = '/'): string
 }
 
 /**
+ * Customer reviews (data/reviews.php). Returns only reviews that are both
+ * marked published AND have real text + a name — never fabricated content.
+ *
+ * @return array<int, array{text:string,name:string,location?:string,rating?:int|null,source?:string,date?:string}>
+ */
+function published_reviews(): array
+{
+    static $out = null;
+    if ($out !== null) {
+        return $out;
+    }
+    $file = __DIR__ . '/../data/reviews.php';
+    $data = is_file($file) ? (require $file) : [];
+    if (empty($data['published']) || empty($data['reviews']) || !is_array($data['reviews'])) {
+        return $out = [];
+    }
+    $out = array_values(array_filter(
+        $data['reviews'],
+        static fn ($r) => is_array($r) && !empty($r['text']) && !empty($r['name'])
+    ));
+    return $out;
+}
+
+/**
  * Responsive <picture> with WebP + JPEG. Prevents layout shift via width/height.
  *
  * @param string $name  Base name in /assets/images (without extension).
@@ -135,13 +171,14 @@ function pic(string $name, string $alt, int $w, int $h, string $class = '', bool
 
 /** Primary navigation. */
 const NAV_LINKS = [
-    ['label' => 'Home',           'href' => '#home'],
-    ['label' => 'About',          'href' => '#about'],
-    ['label' => 'Services',       'href' => '#services'],
-    ['label' => 'Why Choose Us',  'href' => '#why'],
-    ['label' => 'Process',        'href' => '#process'],
-    ['label' => 'FAQs',           'href' => '#faqs'],
-    ['label' => 'Contact',        'href' => '#contact'],
+    ['label' => 'Home',       'href' => '#home'],
+    ['label' => 'About',      'href' => '#about'],
+    ['label' => 'Services',   'href' => '#services'],
+    ['label' => 'Reviews',    'href' => '#reviews'],
+    ['label' => 'Why Us',     'href' => '#why'],
+    ['label' => 'Process',    'href' => '#process'],
+    ['label' => 'FAQs',       'href' => '#faqs'],
+    ['label' => 'Contact',    'href' => '#contact'],
 ];
 
 /**
@@ -214,14 +251,17 @@ const PROBLEM_PESTS = [
     ['name' => 'Ants',        'icon' => 'ant',      'note' => 'Trails through kitchens and walls'],
 ];
 
-/** Why choose us. */
+/**
+ * Why choose us. `featured` items (35+ years / Since 1993) are shown with a
+ * stronger visual treatment.
+ */
 const WHY_POINTS = [
-    ['title' => 'Local Jodhpur Service',            'icon' => 'pin',      'desc' => 'A Jodhpur-based team you can reach directly for homes and businesses in the city.'],
-    ['title' => 'Professional Approach',            'icon' => 'shield',   'desc' => 'Trained handling of equipment and treatment, with a clear explanation of the work.'],
-    ['title' => 'Residential & Commercial',         'icon' => 'building', 'desc' => 'One point of contact for houses, apartments, offices, shops and larger premises.'],
-    ['title' => 'Targeted Pest Treatment',          'icon' => 'target',   'desc' => 'Treatment planned around the specific pest and where it is active on your property.'],
-    ['title' => 'Quick Enquiry & Response',         'icon' => 'bolt',     'desc' => 'Call or WhatsApp us and get a straight answer on the next step for your problem.'],
-    ['title' => 'Customer-Focused Service',         'icon' => 'heart',    'desc' => 'We work around your schedule and follow up after treatment if you need support.'],
+    ['title' => '35+ Years Experience', 'icon' => 'award',    'featured' => true,  'desc' => 'More than three decades of hands-on pest control work across Jodhpur homes and businesses.'],
+    ['title' => 'Since 1993',           'icon' => 'calendar', 'featured' => true,  'desc' => 'An established local business, not a new operation — running in Jodhpur since 1993.'],
+    ['title' => 'Fast Response',        'icon' => 'bolt',     'featured' => false, 'desc' => 'Call or WhatsApp us and get a straight answer quickly on the next step for your problem.'],
+    ['title' => 'Expert Treatment',     'icon' => 'shield',   'featured' => false, 'desc' => 'Trained handling of equipment and treatment, planned around the specific pest and property.'],
+    ['title' => 'Residential & Commercial Solutions', 'icon' => 'building', 'featured' => false, 'desc' => 'One point of contact for houses, apartments, offices, shops, hotels and larger premises.'],
+    ['title' => 'Guaranteed Service',   'icon' => 'badge',    'featured' => false, 'desc' => 'Service backed by our commitment to quality — tell us if anything needs another look.'],
 ];
 
 /** Process steps (a real sequence — numbering is meaningful here). */
@@ -237,6 +277,10 @@ const FAQS = [
     [
         'q' => 'What pest control services do you provide in Jodhpur?',
         'a' => 'We handle common household and commercial pests, including cockroaches, termites, bed bugs, rats and rodents, mosquitoes, ants, lizards and wood borers. We also take on scheduled pest control for commercial premises.',
+    ],
+    [
+        'q' => 'How long have you been providing pest control in Jodhpur?',
+        'a' => 'Central Pest Control (India) has been operating in Jodhpur since 1993 — over 35 years of pest control experience across residential and commercial properties in the city.',
     ],
     [
         'q' => 'Do you provide residential pest control?',

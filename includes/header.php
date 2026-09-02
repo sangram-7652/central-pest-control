@@ -5,7 +5,8 @@ require_once __DIR__ . '/icons.php';
 
 $canonical = site_url('/');
 
-// LocalBusiness JSON-LD — verified fields only. No ratings, hours, or claims.
+// LocalBusiness JSON-LD — verified fields only.
+// foundingDate (1993) is client-confirmed. No ratings / reviews / hours / pricing.
 $jsonLd = [
     '@context' => 'https://schema.org',
     '@type' => 'PestControl',
@@ -16,6 +17,8 @@ $jsonLd = [
     'email' => EMAIL,
     'image' => site_url(OG_IMAGE),
     'logo' => site_url('/assets/images/logo-badge.png'),
+    'foundingDate' => FOUNDED_YEAR,
+    'slogan' => 'Professional pest control in Jodhpur since 1993',
     'address' => [
         '@type' => 'PostalAddress',
         'streetAddress' => ADDR_LINE1,
@@ -90,6 +93,8 @@ $jsonLd = [
     <p class="flex items-center gap-2">
       <?= ray_mark('h-3 w-3 text-brand-amber') ?>
       <span><?= e(SERVICE_AREA_TAGLINE) ?></span>
+      <span class="text-white/30">|</span>
+      <span class="font-semibold text-brand-amber"><?= e(EXPERIENCE_LABEL) ?> &middot; <?= e(SINCE_LABEL) ?></span>
     </p>
     <div class="flex items-center gap-6">
       <a href="<?= e(tel_link()) ?>" class="inline-flex items-center gap-1.5 hover:text-white">
@@ -113,9 +118,9 @@ $jsonLd = [
       </span>
     </a>
 
-    <nav class="hidden lg:flex items-center gap-7" aria-label="Primary">
+    <nav class="hidden lg:flex items-center gap-x-5 xl:gap-x-6" aria-label="Primary">
       <?php foreach (NAV_LINKS as $link): ?>
-        <a href="<?= e($link['href']) ?>" class="text-[0.925rem] font-medium text-ink/80 hover:text-brand-red transition-colors"><?= e($link['label']) ?></a>
+        <a href="<?= e($link['href']) ?>" class="text-[0.875rem] xl:text-[0.925rem] font-medium text-ink/80 hover:text-brand-red transition-colors whitespace-nowrap"><?= e($link['label']) ?></a>
       <?php endforeach; ?>
     </nav>
 
