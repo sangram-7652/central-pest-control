@@ -1,0 +1,14 @@
+{
+  "name": "Central Pest Control (India)",
+  "short_name": "Central Pest",
+  "description": "Professional pest control services in Jodhpur for homes and businesses.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    { "src": "/assets/images/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/assets/images/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/assets/images/logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

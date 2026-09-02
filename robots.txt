@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /data/
+Disallow: /includes/
+
+Sitemap: https://centralpestcontrolindia.com/sitemap.xml
