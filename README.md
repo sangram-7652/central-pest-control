@@ -119,6 +119,9 @@ The original artwork is not redrawn or distorted.
 
 - No claims, ratings, certifications, prices, years-in-business or opening hours
   are stated anywhere (none were provided). JSON-LD contains verified fields only.
-- Section photography is licensed stock (Unsplash), optimised and bundled locally.
+- Section and service-card photography is licensed stock (Unsplash / Pexels),
+  optimised to WebP+JPEG and bundled locally. Each service card uses a real
+  pest-control treatment photo (`assets/images/service-<slug>.*`) plus its
+  brand icon as a small overlay badge; swap a photo by replacing that file pair.
 - `SITE_URL` uses a placeholder domain — update before go-live.
 - Google Maps uses a keyless `?output=embed` iframe + a normal Maps search link.

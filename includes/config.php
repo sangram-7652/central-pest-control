@@ -182,61 +182,80 @@ const NAV_LINKS = [
 ];
 
 /**
- * Services. `icon` maps to a key in includes/icons.php.
+ * Services. `icon` maps to a key in includes/icons.php; `img` is the base name
+ * of a photo in assets/images (service-<slug>.jpg / .webp).
  */
 const SERVICES = [
     [
         'slug' => 'cockroach-control',
         'title' => 'Cockroach Control',
         'icon' => 'roach',
+        'img' => 'service-cockroach-control',
+        'alt' => 'Pest control technician treating a bathroom for cockroaches',
         'desc' => 'Kitchen and bathroom treatments that target cockroach harbourage points and the cracks where they breed.',
     ],
     [
         'slug' => 'termite-control',
         'title' => 'Termite Control',
         'icon' => 'termite',
+        'img' => 'service-termite-control',
+        'alt' => 'Targeted termite treatment being applied to a surface',
         'desc' => 'Inspection of wooden fittings and structure, followed by treatment to help manage active termite activity.',
     ],
     [
         'slug' => 'bed-bug-control',
         'title' => 'Bed Bug Control',
         'icon' => 'bed',
+        'img' => 'service-bed-bug-control',
+        'alt' => 'Indoor bed bug treatment in progress',
         'desc' => 'Focused treatment of beds, mattresses, seams and furniture joints where bed bugs hide and lay eggs.',
     ],
     [
         'slug' => 'rodent-rat-control',
         'title' => 'Rodent & Rat Control',
         'icon' => 'rat',
+        'img' => 'service-rodent-rat-control',
+        'alt' => 'Technician treating the outside of a property for rodents',
         'desc' => 'Baiting, trapping and entry-point advice to reduce rat and mouse movement inside your property.',
     ],
     [
         'slug' => 'mosquito-control',
         'title' => 'Mosquito Control',
         'icon' => 'mosquito',
+        'img' => 'service-mosquito-control',
+        'alt' => 'Outdoor mosquito fogging treatment',
         'desc' => 'Treatment of resting sites and standing-water areas to bring down mosquito density around your premises.',
     ],
     [
         'slug' => 'ant-control',
         'title' => 'Ant Control',
         'icon' => 'ant',
+        'img' => 'service-ant-control',
+        'alt' => 'Perimeter spray treatment for ants around a property',
         'desc' => 'Gel and spray treatment along ant trails and nesting lines in kitchens, walls and entry points.',
     ],
     [
         'slug' => 'lizard-control',
         'title' => 'Lizard Control',
         'icon' => 'lizard',
+        'img' => 'service-lizard-control',
+        'alt' => 'Pest control worker treating around windows and the exterior of a building',
         'desc' => 'Measures to discourage house lizards from kitchens, balconies and light-attracting areas.',
     ],
     [
         'slug' => 'wood-borer-control',
         'title' => 'Wood Borer Control',
         'icon' => 'borer',
+        'img' => 'service-wood-borer-control',
+        'alt' => 'Indoor treatment being carried out on woodwork',
         'desc' => 'Treatment of affected furniture and woodwork to address wood borer (powder post beetle) activity.',
     ],
     [
         'slug' => 'commercial-pest-control',
         'title' => 'Commercial Pest Control',
         'icon' => 'building',
+        'img' => 'service-commercial-pest-control',
+        'alt' => 'Fumigation treatment being carried out in a commercial warehouse',
         'desc' => 'Scheduled pest management for offices, shops, restaurants, hotels and warehouses across Jodhpur.',
     ],
 ];

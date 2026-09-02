@@ -217,13 +217,20 @@ require __DIR__ . '/includes/header.php';
 
     <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
       <?php foreach (SERVICES as $i => $s): ?>
-        <article class="card card-hover reveal p-6 flex flex-col" style="transition-delay:<?= $i * 40 ?>ms">
-          <span class="icon-tile"><?= icon($s['icon'], 'h-6 w-6') ?></span>
-          <h3 class="mt-4 text-lg font-bold text-ink"><?= e($s['title']) ?></h3>
-          <p class="mt-2 text-sm text-muted leading-relaxed grow"><?= e($s['desc']) ?></p>
-          <a href="#lead-form" class="link-cta mt-4 text-sm" data-cta="service-<?= e($s['slug']) ?>">
-            Get Help <?= icon('arrow', 'h-4 w-4') ?>
-          </a>
+        <article class="card card-hover reveal overflow-hidden flex flex-col" style="transition-delay:<?= $i * 40 ?>ms">
+          <div class="relative aspect-[16/10] overflow-hidden bg-soft">
+            <?= pic($s['img'], $s['alt'], 640, 400, 'w-full h-full object-cover') ?>
+            <span class="absolute left-4 bottom-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white text-brand-amber-600 shadow-sm ring-1 ring-black/5">
+              <?= icon($s['icon'], 'h-5 w-5') ?>
+            </span>
+          </div>
+          <div class="p-6 flex flex-col grow">
+            <h3 class="text-lg font-bold text-ink"><?= e($s['title']) ?></h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed grow"><?= e($s['desc']) ?></p>
+            <a href="#lead-form" class="link-cta mt-4 text-sm" data-cta="service-<?= e($s['slug']) ?>">
+              Get Help <?= icon('arrow', 'h-4 w-4') ?>
+            </a>
+          </div>
         </article>
       <?php endforeach; ?>
     </div>
