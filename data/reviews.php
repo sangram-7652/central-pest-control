@@ -29,7 +29,7 @@ return [
     'published' => false,
 
     'reviews' => [
-        // ── Replace the examples below with real, client-approved reviews ──
+        // ── Add real, client-approved reviews here, then set 'published' => true ──
         // [
         //     'text'     => 'Put the actual customer review text here.',
         //     'name'     => 'Customer name',
@@ -38,5 +38,41 @@ return [
         //     'source'   => 'Google',
         //     'date'     => '2025-01-01',
         // ],
+    ],
+
+    // ------------------------------------------------------------------
+    // Layout-preview samples. NOT shown to visitors — only visible at
+    // ?reviews=demo, behind a clear "example reviews" banner. Delete or
+    // ignore once real reviews are in place.
+    // ------------------------------------------------------------------
+    'demo' => [
+        [
+            'text'     => 'Sample review text — this is placeholder copy to show how a customer review looks in the slider. Replace with a real review.',
+            'name'     => 'Sample Customer',
+            'location' => 'Jodhpur',
+            'rating'   => 5,
+            'source'   => 'Google',
+        ],
+        [
+            'text'     => 'Second sample review used only for previewing the slider design. It is not a real testimonial and is never shown to site visitors.',
+            'name'     => 'Sample Customer',
+            'location' => 'Ratanada, Jodhpur',
+            'rating'   => 5,
+            'source'   => 'WhatsApp',
+        ],
+        [
+            'text'     => 'Third placeholder entry so the slider has enough items to page through. Swap all of these for genuine customer feedback before going live.',
+            'name'     => 'Sample Customer',
+            'location' => 'Shastri Nagar, Jodhpur',
+            'rating'   => 4,
+            'source'   => 'Google',
+        ],
+        [
+            'text'     => 'Fourth example review. The star rating only appears when a real number is provided; leave it null if the customer did not rate.',
+            'name'     => 'Sample Customer',
+            'location' => 'Jodhpur',
+            'rating'   => null,
+            'source'   => 'In person',
+        ],
     ],
 ];

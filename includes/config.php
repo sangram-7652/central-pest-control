@@ -139,6 +139,20 @@ function published_reviews(): array
 }
 
 /**
+ * Example reviews for previewing the slider layout ONLY.
+ * Never shown to normal visitors — surfaced only via ?reviews=demo.
+ * Replace with real reviews in data/reviews.php before launch.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function demo_reviews(): array
+{
+    $file = __DIR__ . '/../data/reviews.php';
+    $data = is_file($file) ? (require $file) : [];
+    return is_array($data['demo'] ?? null) ? $data['demo'] : [];
+}
+
+/**
  * Responsive <picture> with WebP + JPEG. Prevents layout shift via width/height.
  *
  * @param string $name  Base name in /assets/images (without extension).

@@ -270,7 +270,14 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <!-- 9. REVIEWS -->
-<?php $customerReviews = published_reviews(); ?>
+<?php
+$customerReviews = published_reviews();
+$reviewsAreDemo = false;
+if (!$customerReviews && ($_GET['reviews'] ?? '') === 'demo') {
+    $customerReviews = demo_reviews();
+    $reviewsAreDemo = $customerReviews !== [];
+}
+?>
 <section id="reviews" class="section border-t border-line">
   <div class="container-page">
     <div class="reveal max-w-2xl">
@@ -282,29 +289,52 @@ require __DIR__ . '/includes/header.php';
     </div>
 
     <?php if ($customerReviews): ?>
-      <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-        <?php foreach ($customerReviews as $i => $r): ?>
-          <figure class="card reveal p-6 flex flex-col" style="transition-delay:<?= $i * 40 ?>ms">
-            <span class="text-brand-amber"><?= icon('quote', 'h-7 w-7') ?></span>
-            <?php if (!empty($r['rating']) && is_numeric($r['rating'])): ?>
-              <div class="mt-3 flex gap-0.5" aria-label="<?= e((string) (int) $r['rating']) ?> out of 5">
-                <?php for ($s = 0; $s < 5; $s++): ?>
-                  <?= icon('star', 'h-4 w-4 ' . ($s < (int) $r['rating'] ? 'text-brand-amber' : 'text-line')) ?>
-                <?php endfor; ?>
-              </div>
-            <?php endif; ?>
-            <blockquote class="mt-3 text-sm text-ink/90 leading-relaxed grow">&ldquo;<?= e($r['text']) ?>&rdquo;</blockquote>
-            <figcaption class="mt-4 pt-4 border-t border-line">
-              <span class="block text-sm font-bold text-ink"><?= e($r['name']) ?></span>
-              <?php if (!empty($r['location'])): ?>
-                <span class="block text-xs text-muted"><?= e($r['location']) ?></span>
+      <?php if ($reviewsAreDemo): ?>
+        <p class="mt-8 rounded-lg bg-brand-amber-100 border border-brand-amber/40 text-ink-2 text-sm font-semibold px-4 py-2.5 max-w-3xl">
+          Preview only — these are example reviews for layout, not real customer feedback.
+        </p>
+      <?php endif; ?>
+
+      <div class="reveal mt-10 review-slider" data-review-slider
+           aria-roledescription="carousel" aria-label="Customer reviews">
+        <div class="review-track" data-review-track tabindex="0">
+          <?php foreach ($customerReviews as $i => $r): ?>
+            <figure class="review-slide card p-6 sm:p-7 flex flex-col"
+                    role="group" aria-roledescription="slide"
+                    aria-label="Review <?= $i + 1 ?> of <?= count($customerReviews) ?>">
+              <span class="text-brand-amber"><?= icon('quote', 'h-7 w-7') ?></span>
+              <?php if (!empty($r['rating']) && is_numeric($r['rating'])): ?>
+                <div class="mt-3 flex gap-0.5" aria-label="<?= e((string) (int) $r['rating']) ?> out of 5">
+                  <?php for ($s = 0; $s < 5; $s++): ?>
+                    <?= icon('star', 'h-4 w-4 ' . ($s < (int) $r['rating'] ? 'text-brand-amber' : 'text-line')) ?>
+                  <?php endfor; ?>
+                </div>
               <?php endif; ?>
-              <?php if (!empty($r['source'])): ?>
-                <span class="mt-1 inline-block text-[0.7rem] font-semibold uppercase tracking-wide text-muted">via <?= e($r['source']) ?></span>
-              <?php endif; ?>
-            </figcaption>
-          </figure>
-        <?php endforeach; ?>
+              <blockquote class="mt-3 text-[0.95rem] text-ink/90 leading-relaxed grow">&ldquo;<?= e($r['text']) ?>&rdquo;</blockquote>
+              <figcaption class="mt-5 pt-4 border-t border-line">
+                <span class="block text-sm font-bold text-ink"><?= e($r['name']) ?></span>
+                <?php if (!empty($r['location'])): ?>
+                  <span class="block text-xs text-muted"><?= e($r['location']) ?></span>
+                <?php endif; ?>
+                <?php if (!empty($r['source'])): ?>
+                  <span class="mt-1 inline-block text-[0.7rem] font-semibold uppercase tracking-wide text-muted">via <?= e($r['source']) ?></span>
+                <?php endif; ?>
+              </figcaption>
+            </figure>
+          <?php endforeach; ?>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between gap-4">
+          <div class="flex gap-1.5" data-review-dots aria-hidden="true"></div>
+          <div class="flex gap-2">
+            <button type="button" class="review-nav" data-review-prev aria-label="Previous review">
+              <?= icon('chevron', 'h-5 w-5 rotate-90') ?>
+            </button>
+            <button type="button" class="review-nav" data-review-next aria-label="Next review">
+              <?= icon('chevron', 'h-5 w-5 -rotate-90') ?>
+            </button>
+          </div>
+        </div>
       </div>
     <?php else: ?>
       <div class="reveal mt-12 rounded-xl2 border border-line bg-soft p-8 sm:p-12 text-center max-w-3xl mx-auto">
@@ -323,8 +353,9 @@ require __DIR__ . '/includes/header.php';
           </a>
         </div>
         <!--
-          To publish real reviews: add them to data/reviews.php and set
-          'published' => true. No placeholder testimonials are shown to visitors.
+          Reviews slider: add real reviews to data/reviews.php ('reviews' array)
+          and set 'published' => true. Preview the slider layout at ?reviews=demo.
+          No placeholder testimonials are shown to visitors.
         -->
       </div>
     <?php endif; ?>

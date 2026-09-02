@@ -104,9 +104,14 @@ Reviews live in **`data/reviews.php`**. The section renders on the page either w
 - **No verified reviews** (default): a neutral "we're gathering feedback" panel —
   **no placeholder or fabricated testimonials are ever shown to visitors.**
 - **Real reviews added**: paste them into the `reviews` array and set
-  `'published' => true`. Star ratings only appear when a real `rating` is set.
-  `Review` / `AggregateRating` schema is intentionally **not** emitted (no verified
-  rating data yet).
+  `'published' => true`. They render in a **slider** (vanilla-JS, scroll-snap,
+  prev/next + dots, autoplay that pauses on interaction, keyboard + swipe,
+  respects `prefers-reduced-motion`). Star ratings only appear when a real
+  `rating` is set. `Review` / `AggregateRating` schema is intentionally **not**
+  emitted (no verified rating data yet).
+- **Preview the slider layout**: open `/?reviews=demo` (or the generated
+  `dist/reviews-preview.html`). It shows clearly-labelled sample cards behind a
+  "not real customer feedback" banner — never visible to normal visitors.
 
 ## The logo
 

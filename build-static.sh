@@ -24,6 +24,9 @@ rm -rf "$DIST"
 mkdir -p "$DIST"
 php -d error_reporting=0 index.php > "$DIST/index.html"
 
+echo "› rendering reviews-slider preview → $DIST/reviews-preview.html"
+REQUEST_URI='/?reviews=demo' php -d error_reporting=0 -r '$_GET["reviews"]="demo"; require "index.php";' > "$DIST/reviews-preview.html"
+
 echo "› copying assets"
 cp -r assets "$DIST/"
 cp robots.txt sitemap.xml site.webmanifest "$DIST/" 2>/dev/null || true

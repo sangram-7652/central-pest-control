@@ -79,6 +79,98 @@
   }
 
   /* ---------------------------------------------------------------- */
+  /*  Reviews slider                                                  */
+  /* ---------------------------------------------------------------- */
+  var slider = document.querySelector('[data-review-slider]');
+  if (slider) {
+    (function () {
+      var track = slider.querySelector('[data-review-track]');
+      var slides = Array.prototype.slice.call(track.children);
+      var prevBtn = slider.querySelector('[data-review-prev]');
+      var nextBtn = slider.querySelector('[data-review-next]');
+      var dotsWrap = slider.querySelector('[data-review-dots]');
+      if (!slides.length) return;
+
+      var dots = slides.map(function (_, i) {
+        var d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'review-dot';
+        d.setAttribute('aria-label', 'Go to review ' + (i + 1));
+        d.addEventListener('click', function () { scrollToSlide(i); });
+        dotsWrap.appendChild(d);
+        return d;
+      });
+
+      function current() {
+        var centre = track.scrollLeft + track.clientWidth / 2;
+        var best = 0, bestDist = Infinity;
+        slides.forEach(function (s, i) {
+          var dist = Math.abs((s.offsetLeft + s.offsetWidth / 2) - centre);
+          if (dist < bestDist) { bestDist = dist; best = i; }
+        });
+        return best;
+      }
+
+      function atStart() { return track.scrollLeft <= 2; }
+      function atEnd() { return track.scrollLeft + track.clientWidth >= track.scrollWidth - 2; }
+
+      function scrollToSlide(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        track.scrollTo({ left: slides[i].offsetLeft - track.offsetLeft, behavior: reduceMotion ? 'auto' : 'smooth' });
+      }
+
+      function sync() {
+        var idx = current();
+        dots.forEach(function (d, i) { d.setAttribute('aria-current', String(i === idx)); });
+        if (prevBtn) prevBtn.disabled = atStart();
+        if (nextBtn) nextBtn.disabled = atEnd();
+      }
+
+      if (prevBtn) prevBtn.addEventListener('click', function () { scrollToSlide(current() - 1); });
+      if (nextBtn) nextBtn.addEventListener('click', function () { scrollToSlide(current() + 1); });
+
+      var raf;
+      track.addEventListener('scroll', function () {
+        window.cancelAnimationFrame(raf);
+        raf = window.requestAnimationFrame(sync);
+      }, { passive: true });
+
+      track.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); scrollToSlide(current() + 1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); scrollToSlide(current() - 1); }
+      });
+
+      window.addEventListener('resize', sync);
+      sync();
+
+      /* autoplay — off for reduced motion; pauses on interaction */
+      if (!reduceMotion && slides.length > 1) {
+        var timer = null;
+        var start = function () {
+          stop();
+          timer = window.setInterval(function () {
+            if (document.hidden) return;
+            if (atEnd()) { scrollToSlide(0); } else { scrollToSlide(current() + 1); }
+          }, 6000);
+        };
+        var stop = function () { if (timer) { window.clearInterval(timer); timer = null; } };
+        slider.addEventListener('pointerenter', stop);
+        slider.addEventListener('pointerleave', start);
+        slider.addEventListener('focusin', stop);
+        slider.addEventListener('focusout', start);
+        track.addEventListener('touchstart', stop, { passive: true });
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) { en.isIntersecting ? start() : stop(); });
+          }, { threshold: 0.3 }).observe(slider);
+        } else {
+          start();
+        }
+      }
+    })();
+  }
+
+  /* ---------------------------------------------------------------- */
   /*  Lead form                                                       */
   /* ---------------------------------------------------------------- */
   var form = document.getElementById('lead-form-el');
