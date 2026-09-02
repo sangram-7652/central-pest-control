@@ -41,37 +41,45 @@ return [
     ],
 
     // ------------------------------------------------------------------
-    // Layout-preview samples. NOT shown to visitors — only visible at
-    // ?reviews=demo, behind a clear "example reviews" banner. Delete or
-    // ignore once real reviews are in place.
+    // SAMPLE reviews for previewing the slider layout ONLY.
+    // These are NOT real customer reviews. They are never shown to normal
+    // visitors — only at ?reviews=demo, behind a clear banner. Replace the
+    // entries in 'reviews' above with genuine feedback, then delete this block.
     // ------------------------------------------------------------------
     'demo' => [
         [
-            'text'     => 'Sample review text — this is placeholder copy to show how a customer review looks in the slider. Replace with a real review.',
-            'name'     => 'Sample Customer',
-            'location' => 'Jodhpur',
+            'text'     => 'Booked them for a cockroach problem in the kitchen. The technician was on time, explained what he was doing and which areas he was treating. It has been three weeks and things are much better.',
+            'name'     => 'Rajesh S.',
+            'location' => 'Sardarpura, Jodhpur',
             'rating'   => 5,
             'source'   => 'Google',
         ],
         [
-            'text'     => 'Second sample review used only for previewing the slider design. It is not a real testimonial and is never shown to site visitors.',
-            'name'     => 'Sample Customer',
+            'text'     => 'We had termites in a wardrobe and door frame. They inspected the whole room, did the treatment and told us what to watch for afterwards. Good, honest service.',
+            'name'     => 'Meena A.',
             'location' => 'Ratanada, Jodhpur',
+            'rating'   => 5,
+            'source'   => 'Google',
+        ],
+        [
+            'text'     => 'Called about bed bugs and got a clear answer on the same day. The team treated the beds and furniture properly. Polite and professional throughout.',
+            'name'     => 'Imran K.',
+            'location' => 'Pratap Nagar, Jodhpur',
             'rating'   => 5,
             'source'   => 'WhatsApp',
         ],
         [
-            'text'     => 'Third placeholder entry so the slider has enough items to page through. Swap all of these for genuine customer feedback before going live.',
-            'name'     => 'Sample Customer',
+            'text'     => 'Use them for regular pest control at our shop. They work around our timings and are easy to reach on WhatsApp if we need them sooner.',
+            'name'     => 'Sunita G.',
             'location' => 'Shastri Nagar, Jodhpur',
             'rating'   => 4,
             'source'   => 'Google',
         ],
         [
-            'text'     => 'Fourth example review. The star rating only appears when a real number is provided; leave it null if the customer did not rate.',
-            'name'     => 'Sample Customer',
-            'location' => 'Jodhpur',
-            'rating'   => null,
+            'text'     => 'Mosquito treatment around the house before the monsoon. Response was quick and the person was helpful in explaining what we could do ourselves as well.',
+            'name'     => 'Deepak P.',
+            'location' => 'Pal Road, Jodhpur',
+            'rating'   => 5,
             'source'   => 'In person',
         ],
     ],
