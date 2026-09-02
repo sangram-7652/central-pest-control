@@ -56,6 +56,39 @@ function icon(string $name, string $class = 'h-6 w-6'): string
     );
 }
 
+/**
+ * Service-card pest graphic: the pest pictogram on a light "plate" with a bold
+ * red prohibition ring + slash — the universal "no pests" mark. Consistent across
+ * every card, on-brand, and no photography of insects.
+ *
+ * @param string $iconName  key in icon() (roach, termite, rat, …)
+ * @param bool   $blocked    true = red no-entry ring+slash; false = amber ring
+ *                           (used for the non-pest "Commercial" card).
+ */
+function pest_badge(string $iconName, bool $blocked = true): string
+{
+    $glyph = icon($iconName, '');
+    $ring  = $blocked ? '#ee0109' : '#fbaa01';
+
+    $slash = $blocked
+        ? '<line x1="43" y1="25" x2="117" y2="99" stroke="#ee0109" stroke-width="7.5" stroke-linecap="round"/>'
+        : '<circle cx="114" cy="28" r="13" fill="#fbaa01"/><path d="M108 28l4 4 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+
+    return sprintf(
+        '<svg viewBox="0 0 160 124" class="w-[72%%] max-w-[240px]" role="img" aria-hidden="true">'
+        . '<circle cx="80" cy="62" r="44" fill="#fff" stroke="#eaeaea"/>'
+        . '<g transform="translate(49 31)"><svg width="62" height="62" viewBox="0 0 24 24" fill="none" '
+        . 'stroke="#232323" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">%s</svg></g>'
+        . '<circle cx="80" cy="62" r="52" fill="none" stroke="%s" stroke-width="7.5"/>'
+        . '%s'
+        . '</svg>',
+        // extract just the inner paths from icon() output
+        preg_replace('/^<svg[^>]*>|<\/svg>$/', '', $glyph),
+        $ring,
+        $slash
+    );
+}
+
 /** The "ray" — a small tapered flame from the logo's sunburst. Used as an eyebrow marker. */
 function ray_mark(string $class = 'h-3.5 w-3.5 text-brand-red'): string
 {

@@ -119,9 +119,11 @@ The original artwork is not redrawn or distorted.
 
 - No claims, ratings, certifications, prices, years-in-business or opening hours
   are stated anywhere (none were provided). JSON-LD contains verified fields only.
-- Section and service-card photography is licensed stock (Unsplash / Pexels),
-  optimised to WebP+JPEG and bundled locally. Each service card uses a real
-  pest-control treatment photo (`assets/images/service-<slug>.*`) plus its
-  brand icon as a small overlay badge; swap a photo by replacing that file pair.
+- Section photography is licensed stock (Unsplash / Pexels), optimised to
+  WebP+JPEG and bundled locally.
+- Service cards use a consistent inline-SVG **"no pests" badge** (the pest
+  pictogram on a light plate with a red prohibition ring + slash), rendered by
+  `pest_badge()` in `includes/icons.php` — no insect photography, no external
+  files. The Commercial card swaps the red slash for an amber "covered" check.
 - `SITE_URL` uses a placeholder domain — update before go-live.
 - Google Maps uses a keyless `?output=embed` iframe + a normal Maps search link.

@@ -216,13 +216,10 @@ require __DIR__ . '/includes/header.php';
     </div>
 
     <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-      <?php foreach (SERVICES as $i => $s): ?>
+      <?php foreach (SERVICES as $i => $s): $isCommercial = $s['slug'] === 'commercial-pest-control'; ?>
         <article class="card card-hover reveal overflow-hidden flex flex-col" style="transition-delay:<?= $i * 40 ?>ms">
-          <div class="relative aspect-[16/10] overflow-hidden bg-soft">
-            <?= pic($s['img'], $s['alt'], 640, 400, 'w-full h-full object-cover') ?>
-            <span class="absolute left-4 bottom-4 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-white text-brand-amber-600 shadow-sm ring-1 ring-black/5">
-              <?= icon($s['icon'], 'h-5 w-5') ?>
-            </span>
+          <div class="aspect-[16/11] bg-soft border-b border-line flex items-center justify-center" role="img" aria-label="<?= e($s['alt']) ?>">
+            <?= pest_badge($s['icon'], !$isCommercial) ?>
           </div>
           <div class="p-6 flex flex-col grow">
             <h3 class="text-lg font-bold text-ink"><?= e($s['title']) ?></h3>
