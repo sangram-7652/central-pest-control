@@ -1,0 +1,14 @@
+# Build tooling — NOT part of the website, never deployed
+/node_modules/
+npm-debug.log*
+
+# Runtime data
+/data/*
+!/data/.gitignore
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.preview/
