@@ -2,6 +2,9 @@
 /node_modules/
 npm-debug.log*
 
+# Generated static demo build (run: php index.php > dist/index.html)
+/dist/
+
 # Runtime data
 /data/*
 !/data/.gitignore

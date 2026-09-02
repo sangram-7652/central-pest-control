@@ -58,6 +58,22 @@ plain hosting **without Node**. Only re-run the build if you change class names.
 5. Confirm `.htaccess` is honoured (Apache `AllowOverride All`). On Nginx,
    replicate the folder blocks + cache headers in the server config.
 
+## Static demo (client preview, no PHP host)
+
+```bash
+./build-static.sh          # → ./dist  (rebuilds CSS, renders index.php to HTML, copies assets)
+```
+
+Drag the `dist/` folder onto <https://app.netlify.com/drop> (or push it to
+Cloudflare Pages / GitHub Pages / Surge) for an instant shareable URL. Nav,
+FAQ, mobile menu and the Call/WhatsApp CTAs all work; the lead form falls back
+to WhatsApp because a static host has no backend. `dist/` is git-ignored — it's
+a generated artifact, rebuild it any time.
+
+For a demo with a *working* form, run the PHP version through a tunnel
+(`php -S 0.0.0.0:8000` + `npx cloudflared tunnel --url http://localhost:8000`)
+or upload to a free PHP host (InfinityFree, 000webhost).
+
 ## The lead form
 
 - **Client:** required-field + phone validation, inline errors, loading state,
