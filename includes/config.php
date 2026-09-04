@@ -196,15 +196,17 @@ const NAV_LINKS = [
 ];
 
 /**
- * Services. `icon` maps to a key in includes/icons.php and is rendered by
- * pest_badge() as the "no pests" graphic on each card. `alt` is the card's
- * accessible label.
+ * Services. `icon` maps to a key in includes/icons.php and is the fallback
+ * "no pests" badge rendered by pest_badge(). `image` is the base name of a
+ * card photo in /assets/images (with .webp + .jpg variants, via pic()).
+ * `alt` is the card's accessible label.
  */
 const SERVICES = [
     [
         'slug' => 'cockroach-control',
         'title' => 'Cockroach Control',
         'icon' => 'roach',
+        'image' => 'service-cockroach-control',
         'alt' => 'No cockroaches — cockroach control',
         'desc' => 'Kitchen and bathroom treatments that target cockroach harbourage points and the cracks where they breed.',
     ],
@@ -212,20 +214,23 @@ const SERVICES = [
         'slug' => 'termite-control',
         'title' => 'Termite Control',
         'icon' => 'termite',
-        'alt' => 'No termites — termite control',
+        'image' => 'service-termite-control',
+        'alt' => 'Termite mud tubes on a wall — termite control',
         'desc' => 'Inspection of wooden fittings and structure, followed by treatment to help manage active termite activity.',
     ],
     [
         'slug' => 'bed-bug-control',
         'title' => 'Bed Bug Control',
         'icon' => 'bed',
-        'alt' => 'No bed bugs — bed bug control',
+        'image' => 'service-bed-bug-control',
+        'alt' => 'Bed bug on a mattress under a magnifying glass — bed bug control',
         'desc' => 'Focused treatment of beds, mattresses, seams and furniture joints where bed bugs hide and lay eggs.',
     ],
     [
         'slug' => 'rodent-rat-control',
         'title' => 'Rodent & Rat Control',
         'icon' => 'rat',
+        'image' => 'service-rodent-rat-control',
         'alt' => 'No rats or rodents — rodent control',
         'desc' => 'Baiting, trapping and entry-point advice to reduce rat and mouse movement inside your property.',
     ],
@@ -233,6 +238,7 @@ const SERVICES = [
         'slug' => 'mosquito-control',
         'title' => 'Mosquito Control',
         'icon' => 'mosquito',
+        'image' => 'service-mosquito-control',
         'alt' => 'No mosquitoes — mosquito control',
         'desc' => 'Treatment of resting sites and standing-water areas to bring down mosquito density around your premises.',
     ],
@@ -240,13 +246,15 @@ const SERVICES = [
         'slug' => 'ant-control',
         'title' => 'Ant Control',
         'icon' => 'ant',
-        'alt' => 'No ants — ant control',
+        'image' => 'service-ant-control',
+        'alt' => 'Ants on wood — ant control',
         'desc' => 'Gel and spray treatment along ant trails and nesting lines in kitchens, walls and entry points.',
     ],
     [
         'slug' => 'lizard-control',
         'title' => 'Lizard Control',
         'icon' => 'lizard',
+        'image' => 'service-lizard-control',
         'alt' => 'No lizards — lizard control',
         'desc' => 'Measures to discourage house lizards from kitchens, balconies and light-attracting areas.',
     ],
@@ -254,14 +262,16 @@ const SERVICES = [
         'slug' => 'wood-borer-control',
         'title' => 'Wood Borer Control',
         'icon' => 'borer',
-        'alt' => 'No wood borers — wood borer control',
+        'image' => 'service-wood-borer-control',
+        'alt' => 'Technician treating timber, with a wood borer beetle close-up — wood borer control',
         'desc' => 'Treatment of affected furniture and woodwork to address wood borer (powder post beetle) activity.',
     ],
     [
         'slug' => 'commercial-pest-control',
         'title' => 'Commercial Pest Control',
         'icon' => 'building',
-        'alt' => 'Commercial pest control for businesses',
+        'image' => 'service-commercial-pest-control',
+        'alt' => 'Technicians treating a warehouse — commercial pest control for businesses',
         'desc' => 'Scheduled pest management for offices, shops, restaurants, hotels and warehouses across Jodhpur.',
     ],
 ];

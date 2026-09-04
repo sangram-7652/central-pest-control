@@ -76,7 +76,11 @@ $footerLinks = [
   <div class="border-t border-white/10">
     <div class="container-page pt-6 pb-[calc(1.5rem+4.75rem)] lg:pb-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
       <p>&copy; <?= e(COPYRIGHT_YEAR) ?> <?= e(BUSINESS_NAME) ?>. All rights reserved.</p>
-      <p class="text-white/45">Pest Control Service &middot; Jodhpur, Rajasthan</p>
+      <p class="text-white/45">
+        Pest Control Service &middot; Jodhpur, Rajasthan
+        <span class="mx-1.5 text-white/20">|</span>
+        Designed by OCI DigiTech
+      </p>
     </div>
   </div>
 </footer>

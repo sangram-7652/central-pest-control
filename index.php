@@ -216,10 +216,16 @@ require __DIR__ . '/includes/header.php';
     </div>
 
     <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
-      <?php foreach (SERVICES as $i => $s): $isCommercial = $s['slug'] === 'commercial-pest-control'; ?>
+      <?php foreach (SERVICES as $i => $s): ?>
         <article class="card card-hover reveal overflow-hidden flex flex-col" style="transition-delay:<?= $i * 40 ?>ms">
-          <div class="aspect-[16/11] bg-soft border-b border-line flex items-center justify-center" role="img" aria-label="<?= e($s['alt']) ?>">
-            <?= pest_badge($s['icon'], !$isCommercial) ?>
+          <div class="aspect-[16/11] bg-soft border-b border-line overflow-hidden">
+            <?php if (!empty($s['image'])): ?>
+              <?= pic($s['image'], $s['alt'], 640, 440, 'h-full w-full object-cover') ?>
+            <?php else: $isCommercial = $s['slug'] === 'commercial-pest-control'; ?>
+              <div class="h-full w-full flex items-center justify-center" role="img" aria-label="<?= e($s['alt']) ?>">
+                <?= pest_badge($s['icon'], !$isCommercial) ?>
+              </div>
+            <?php endif; ?>
           </div>
           <div class="p-6 flex flex-col grow">
             <h3 class="text-lg font-bold text-ink"><?= e($s['title']) ?></h3>
@@ -269,105 +275,6 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
-<!-- 9. REVIEWS -->
-<?php
-$customerReviews = published_reviews();
-$reviewsAreDemo = false;
-if (!$customerReviews && ($_GET['reviews'] ?? '') === 'demo') {
-    $customerReviews = demo_reviews();
-    $reviewsAreDemo = $customerReviews !== [];
-}
-?>
-<section id="reviews" class="section border-t border-line">
-  <div class="container-page">
-    <div class="reveal max-w-2xl">
-      <p class="eyebrow"><?= ray_mark() ?> Reviews</p>
-      <h2 class="mt-4 text-3xl sm:text-4xl leading-tight">What Our Customers Say</h2>
-      <p class="mt-4 text-muted leading-relaxed">
-        See what customers have to say about their experience with <?= e(BUSINESS_NAME) ?>.
-      </p>
-    </div>
-
-    <?php if ($customerReviews): ?>
-      <?php if ($reviewsAreDemo): ?>
-        <p class="mt-8 rounded-lg bg-brand-amber-100 border border-brand-amber/40 text-ink-2 text-sm font-semibold px-4 py-2.5 max-w-3xl">
-          Preview only — these are example reviews for layout, not real customer feedback.
-        </p>
-      <?php endif; ?>
-
-      <div class="reveal mt-10 review-slider" data-review-slider
-           aria-roledescription="carousel" aria-label="Customer reviews">
-        <div class="review-track" data-review-track tabindex="0">
-          <?php foreach ($customerReviews as $i => $r): ?>
-            <figure class="review-slide card p-6 sm:p-7 flex flex-col"
-                    role="group" aria-roledescription="slide"
-                    aria-label="Review <?= $i + 1 ?> of <?= count($customerReviews) ?>">
-              <span class="text-brand-amber"><?= icon('quote', 'h-7 w-7') ?></span>
-              <?php if (!empty($r['rating']) && is_numeric($r['rating'])): ?>
-                <div class="mt-3 flex gap-0.5" aria-label="<?= e((string) (int) $r['rating']) ?> out of 5">
-                  <?php for ($s = 0; $s < 5; $s++): ?>
-                    <?= $s < (int) $r['rating']
-                        ? icon('star-fill', 'h-4 w-4 text-brand-amber')
-                        : icon('star', 'h-4 w-4 text-line') ?>
-                  <?php endfor; ?>
-                </div>
-              <?php endif; ?>
-              <blockquote class="mt-3 text-[0.95rem] text-ink/90 leading-relaxed grow">&ldquo;<?= e($r['text']) ?>&rdquo;</blockquote>
-              <figcaption class="mt-5 pt-4 border-t border-line">
-                <span class="block text-sm font-bold text-ink"><?= e($r['name']) ?></span>
-                <?php if (!empty($r['location'])): ?>
-                  <span class="block text-xs text-muted"><?= e($r['location']) ?></span>
-                <?php endif; ?>
-                <?php if (!empty($r['source'])): ?>
-                  <span class="mt-1 inline-block text-[0.7rem] font-semibold uppercase tracking-wide text-muted">via <?= e($r['source']) ?></span>
-                <?php endif; ?>
-              </figcaption>
-            </figure>
-          <?php endforeach; ?>
-        </div>
-
-        <div class="mt-6 flex items-center justify-between gap-4">
-          <div class="flex gap-1.5" data-review-dots aria-hidden="true"></div>
-          <div class="flex gap-2">
-            <button type="button" class="review-nav" data-review-prev aria-label="Previous review">
-              <?= icon('chevron', 'h-5 w-5 rotate-90') ?>
-            </button>
-            <button type="button" class="review-nav" data-review-next aria-label="Next review">
-              <?= icon('chevron', 'h-5 w-5 -rotate-90') ?>
-            </button>
-          </div>
-        </div>
-      </div>
-    <?php else: ?>
-      <div class="reveal mt-12 rounded-xl2 border border-line bg-soft p-8 sm:p-12 text-center max-w-3xl mx-auto">
-        <span class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-white border border-line text-brand-amber"><?= icon('quote', 'h-6 w-6') ?></span>
-        <h3 class="mt-4 text-xl font-bold text-ink">We're gathering customer feedback</h3>
-        <p class="mt-2 text-muted leading-relaxed">
-          We're collecting reviews from customers we've helped across Jodhpur. If we've carried out pest
-          control for you, we'd genuinely appreciate a few words about your experience.
-        </p>
-        <div class="mt-6 flex flex-col sm:flex-row justify-center gap-3">
-          <a href="<?= e(wa_link('Hi Central Pest Control, I would like to share feedback about your pest control service.')) ?>" target="_blank" rel="noopener" class="btn btn-wa" data-cta="reviews-share">
-            <?= icon('whatsapp', 'h-4 w-4') ?> Share Your Experience
-          </a>
-          <a href="<?= e(tel_link()) ?>" class="btn btn-outline" data-cta="reviews-call">
-            <?= icon('phone', 'h-4 w-4') ?> Call <?= e(PHONE_DISPLAY) ?>
-          </a>
-        </div>
-        <!--
-          Reviews slider: add real reviews to data/reviews.php ('reviews' array)
-          and set 'published' => true. Preview the slider layout at ?reviews=demo.
-          No placeholder testimonials are shown to visitors.
-        -->
-      </div>
-    <?php endif; ?>
-
-    <div class="reveal mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
-      <p class="text-sm font-semibold text-ink"><?= e(TRUST_STRIP_LINE) ?></p>
-      <a href="#lead-form" class="link-cta text-sm" data-cta="reviews-inspection">Get a Free Inspection <?= icon('arrow', 'h-4 w-4') ?></a>
-    </div>
-  </div>
-</section>
 
 <!-- 10. WHY CHOOSE US -->
 <section id="why" class="section bg-soft border-y border-line">
@@ -502,110 +409,6 @@ if (!$customerReviews && ($_GET['reviews'] ?? '') === 'demo') {
   </div>
 </section>
 
-<!-- 12. LEAD FORM -->
-<section id="lead-form" class="section bg-ink text-white scroll-mt-24">
-  <div class="container-page grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-12 lg:gap-16">
-    <div class="reveal">
-      <p class="eyebrow !text-brand-amber"><?= ray_mark('h-3.5 w-3.5 text-brand-amber') ?> Enquiry</p>
-      <h2 class="mt-4 text-3xl sm:text-4xl text-white leading-tight">Get a Pest Control Consultation</h2>
-      <p class="mt-4 text-white/70 leading-relaxed">
-        Tell us about your pest problem and we'll help you with the next step.
-      </p>
-
-      <ul class="mt-8 space-y-4">
-        <li class="flex gap-3">
-          <span class="icon-tile !bg-white/10 !text-brand-amber shrink-0"><?= icon('phone', 'h-5 w-5') ?></span>
-          <span class="leading-tight">
-            <span class="block text-xs uppercase tracking-wider text-white/50 font-semibold">Call or WhatsApp</span>
-            <a href="<?= e(tel_link()) ?>" class="block font-display font-extrabold text-white text-lg"><?= e(PHONE_DISPLAY) ?></a>
-          </span>
-        </li>
-        <li class="flex gap-3">
-          <span class="icon-tile !bg-white/10 !text-brand-amber shrink-0"><?= icon('mail', 'h-5 w-5') ?></span>
-          <span class="leading-tight">
-            <span class="block text-xs uppercase tracking-wider text-white/50 font-semibold">Email</span>
-            <a href="mailto:<?= e(EMAIL) ?>" class="block font-medium text-white break-all"><?= e(EMAIL) ?></a>
-          </span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="reveal">
-      <form id="lead-form-el" class="card !bg-white p-6 sm:p-8 text-body" method="post" action="/api/lead.php" novalidate>
-        <input type="hidden" name="csrf_token" value="<?= e($_SESSION['csrf_token'] ?? '') ?>">
-        <!-- honeypot: hidden from users, catches bots -->
-        <div class="hidden" aria-hidden="true">
-          <label>Do not fill this <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label for="f-name" class="block text-sm font-semibold text-ink">Name <span class="text-brand-red">*</span></label>
-            <input id="f-name" name="name" type="text" required autocomplete="name" maxlength="80"
-              class="mt-1.5 w-full rounded-lg border border-line px-3.5 py-2.5 text-sm focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none">
-            <p class="form-error hidden mt-1 text-xs text-brand-red" data-for="f-name"></p>
-          </div>
-          <div>
-            <label for="f-phone" class="block text-sm font-semibold text-ink">Mobile Number <span class="text-brand-red">*</span></label>
-            <input id="f-phone" name="phone" type="tel" required inputmode="numeric" autocomplete="tel"
-              pattern="[0-9+\- ]{10,15}" maxlength="15" placeholder="10-digit mobile number"
-              class="mt-1.5 w-full rounded-lg border border-line px-3.5 py-2.5 text-sm focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none">
-            <p class="form-error hidden mt-1 text-xs text-brand-red" data-for="f-phone"></p>
-          </div>
-          <div>
-            <label for="f-pest" class="block text-sm font-semibold text-ink">Pest Problem <span class="text-brand-red">*</span></label>
-            <select id="f-pest" name="pest" required
-              class="mt-1.5 w-full rounded-lg border border-line px-3.5 py-2.5 text-sm bg-white focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none">
-              <option value="">Select a pest problem</option>
-              <?php foreach (FORM_PESTS as $opt): ?>
-                <option value="<?= e($opt) ?>"><?= e($opt) ?></option>
-              <?php endforeach; ?>
-            </select>
-            <p class="form-error hidden mt-1 text-xs text-brand-red" data-for="f-pest"></p>
-          </div>
-          <div>
-            <label for="f-property" class="block text-sm font-semibold text-ink">Property Type <span class="text-brand-red">*</span></label>
-            <select id="f-property" name="property" required
-              class="mt-1.5 w-full rounded-lg border border-line px-3.5 py-2.5 text-sm bg-white focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none">
-              <option value="">Select a property type</option>
-              <?php foreach (FORM_PROPERTIES as $opt): ?>
-                <option value="<?= e($opt) ?>"><?= e($opt) ?></option>
-              <?php endforeach; ?>
-            </select>
-            <p class="form-error hidden mt-1 text-xs text-brand-red" data-for="f-property"></p>
-          </div>
-        </div>
-
-        <div class="mt-4">
-          <label for="f-message" class="block text-sm font-semibold text-ink">Message <span class="text-muted font-normal">(optional)</span></label>
-          <textarea id="f-message" name="message" rows="3" maxlength="1000"
-            placeholder="Where are you seeing the pests? How long has it been going on?"
-            class="mt-1.5 w-full rounded-lg border border-line px-3.5 py-2.5 text-sm focus:border-brand-red focus:ring-2 focus:ring-brand-red/20 outline-none"></textarea>
-        </div>
-
-        <button type="submit" class="btn btn-primary w-full mt-5" data-submit>
-          <span data-label>Request a Consultation</span>
-          <svg data-spinner class="hidden h-4 w-4 animate-spin" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="3" opacity=".25"/>
-            <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-          </svg>
-        </button>
-
-        <div data-form-status role="status" aria-live="polite" class="mt-4 text-sm <?= $formState ? '' : 'hidden' ?>">
-          <?php if ($formState === 'ok'): ?>
-            <p class="rounded-lg bg-green-50 border border-green-200 text-green-800 px-4 py-3">Thanks &mdash; your enquiry has been received. We'll be in touch about the next step. For anything urgent, call <?= e(PHONE_DISPLAY) ?>.</p>
-          <?php elseif ($formState === 'error'): ?>
-            <p class="rounded-lg bg-brand-red-50 border border-brand-red/20 text-brand-red-700 px-4 py-3">Something went wrong sending your enquiry. Please call or WhatsApp us on <?= e(PHONE_DISPLAY) ?>.</p>
-          <?php endif; ?>
-        </div>
-
-        <p class="mt-3 text-xs text-muted">
-          By sending this form you agree to be contacted about your enquiry. We do not share your details.
-        </p>
-      </form>
-    </div>
-  </div>
-</section>
 
 <!-- 15. DIRECT CONTACT CTA -->
 <section class="relative overflow-hidden bg-brand-red text-white">
