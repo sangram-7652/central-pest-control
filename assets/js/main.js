@@ -34,6 +34,38 @@
   }
 
   /* ---------------------------------------------------------------- */
+  /*  Desktop nav dropdown (Services)                                 */
+  /* ---------------------------------------------------------------- */
+  var dropdownToggles = document.querySelectorAll('[data-dropdown-toggle]');
+  dropdownToggles.forEach(function (btn) {
+    var group = btn.closest('.group');
+    if (!group) return;
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = group.classList.contains('is-open');
+      dropdownToggles.forEach(function (other) {
+        var g = other.closest('.group');
+        if (g && g !== group) { g.classList.remove('is-open'); other.setAttribute('aria-expanded', 'false'); }
+      });
+      group.classList.toggle('is-open', !open);
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  });
+  document.addEventListener('click', function () {
+    dropdownToggles.forEach(function (btn) {
+      var g = btn.closest('.group');
+      if (g) { g.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    dropdownToggles.forEach(function (btn) {
+      var g = btn.closest('.group');
+      if (g) { g.classList.remove('is-open'); btn.setAttribute('aria-expanded', 'false'); }
+    });
+  });
+
+  /* ---------------------------------------------------------------- */
   /*  Sticky header shadow                                            */
   /* ---------------------------------------------------------------- */
   var header = document.getElementById('site-header');

@@ -159,17 +159,34 @@ function pic(string $name, string $alt, int $w, int $h, string $class = '', bool
 // Content data (single source of truth for repeated lists)
 // ----------------------------------------------------------------------------
 
-/** Primary navigation. */
-const NAV_LINKS = [
-    ['label' => 'Home',       'href' => '#home'],
-    ['label' => 'About',      'href' => '#about'],
-    ['label' => 'Services',   'href' => '#services'],
-    ['label' => 'Reviews',    'href' => '#reviews'],
-    ['label' => 'Why Us',     'href' => '#why'],
-    ['label' => 'Process',    'href' => '#process'],
-    ['label' => 'FAQs',       'href' => '#faqs'],
-    ['label' => 'Contact',    'href' => '#contact'],
-];
+/**
+ * Primary navigation. "Services" carries a `dropdown` of the termite service
+ * pages (built from termite-data.php, required below) so header.php can
+ * render it as a dropdown menu on desktop and a collapsible group on mobile.
+ */
+function nav_links(): array
+{
+    $termiteDropdown = [];
+    if (function_exists('termite_pages')) {
+        $pages = termite_pages();
+        foreach (TERMITE_PAGE_ORDER as $slug) {
+            if (isset($pages[$slug])) {
+                $termiteDropdown[] = ['label' => $pages[$slug]['nav_label'], 'href' => '/' . $slug . '/'];
+            }
+        }
+    }
+
+    return [
+        ['label' => 'Home',       'href' => '/#home'],
+        ['label' => 'About',      'href' => '/#about'],
+        ['label' => 'Services',   'href' => '/#services', 'dropdown' => $termiteDropdown],
+        ['label' => 'Reviews',    'href' => '/#reviews'],
+        ['label' => 'Why Us',     'href' => '/#why'],
+        ['label' => 'Process',    'href' => '/#process'],
+        ['label' => 'FAQs',       'href' => '/#faqs'],
+        ['label' => 'Contact',    'href' => '/#contact'],
+    ];
+}
 
 /**
  * Services. `icon` maps to a key in includes/icons.php and is the fallback

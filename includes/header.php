@@ -125,8 +125,26 @@ $jsonLd = $pageJsonLd ?? [
     </a>
 
     <nav class="hidden lg:flex items-center gap-x-5 xl:gap-x-6" aria-label="Primary">
-      <?php foreach (NAV_LINKS as $link): ?>
-        <a href="<?= e($link['href']) ?>" class="text-[0.875rem] xl:text-[0.925rem] font-medium text-ink/80 hover:text-brand-red transition-colors whitespace-nowrap"><?= e($link['label']) ?></a>
+      <?php foreach (nav_links() as $link): ?>
+        <?php if (!empty($link['dropdown'])): ?>
+          <div class="relative group">
+            <button type="button" class="inline-flex items-center gap-1 text-[0.875rem] xl:text-[0.925rem] font-medium text-ink/80 hover:text-brand-red transition-colors whitespace-nowrap" aria-haspopup="true" aria-expanded="false" data-dropdown-toggle>
+              <?= e($link['label']) ?>
+              <?= icon('chevron', 'h-3.5 w-3.5 transition-transform group-[.is-open]:rotate-180') ?>
+            </button>
+            <div class="dropdown-panel absolute left-1/2 top-full -translate-x-1/2 pt-3 opacity-0 invisible translate-y-1 pointer-events-none transition-all duration-150 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:pointer-events-auto group-[.is-open]:opacity-100 group-[.is-open]:visible group-[.is-open]:translate-y-0 group-[.is-open]:pointer-events-auto z-20">
+              <div class="w-72 rounded-xl2 border border-line bg-white shadow-float p-2">
+                <a href="<?= e($link['href']) ?>" class="block rounded-lg px-3 py-2.5 text-sm font-semibold text-ink hover:bg-soft">All Services</a>
+                <div class="my-1 border-t border-line"></div>
+                <?php foreach ($link['dropdown'] as $item): ?>
+                  <a href="<?= e($item['href']) ?>" class="block rounded-lg px-3 py-2.5 text-sm font-medium text-ink/85 hover:bg-soft hover:text-brand-red"><?= e($item['label']) ?></a>
+                <?php endforeach; ?>
+              </div>
+            </div>
+          </div>
+        <?php else: ?>
+          <a href="<?= e($link['href']) ?>" class="text-[0.875rem] xl:text-[0.925rem] font-medium text-ink/80 hover:text-brand-red transition-colors whitespace-nowrap"><?= e($link['label']) ?></a>
+        <?php endif; ?>
       <?php endforeach; ?>
     </nav>
 
@@ -143,8 +161,23 @@ $jsonLd = $pageJsonLd ?? [
   <!-- Mobile menu -->
   <div id="mobile-menu" class="mobile-menu lg:hidden border-t border-line bg-white" hidden>
     <nav class="container-page py-4 flex flex-col" aria-label="Mobile">
-      <?php foreach (NAV_LINKS as $link): ?>
-        <a href="<?= e($link['href']) ?>" class="py-3 text-[0.975rem] font-medium text-ink border-b border-line/70 last:border-0" data-mobile-link><?= e($link['label']) ?></a>
+      <?php foreach (nav_links() as $link): ?>
+        <?php if (!empty($link['dropdown'])): ?>
+          <details class="group/d border-b border-line/70 last:border-0">
+            <summary class="list-none flex items-center justify-between py-3 text-[0.975rem] font-medium text-ink cursor-pointer select-none">
+              <?= e($link['label']) ?>
+              <?= icon('chevron', 'h-4 w-4 text-muted transition-transform group-open/d:rotate-180') ?>
+            </summary>
+            <div class="pb-2 pl-3 flex flex-col">
+              <a href="<?= e($link['href']) ?>" class="py-2.5 text-[0.9rem] font-semibold text-ink" data-mobile-link>All Services</a>
+              <?php foreach ($link['dropdown'] as $item): ?>
+                <a href="<?= e($item['href']) ?>" class="py-2.5 text-[0.9rem] text-ink/80" data-mobile-link><?= e($item['label']) ?></a>
+              <?php endforeach; ?>
+            </div>
+          </details>
+        <?php else: ?>
+          <a href="<?= e($link['href']) ?>" class="py-3 text-[0.975rem] font-medium text-ink border-b border-line/70 last:border-0" data-mobile-link><?= e($link['label']) ?></a>
+        <?php endif; ?>
       <?php endforeach; ?>
       <div class="grid grid-cols-2 gap-2 pt-4">
         <a href="<?= e(tel_link()) ?>" class="btn btn-primary"><?= icon('phone', 'h-4 w-4') ?>Call</a>

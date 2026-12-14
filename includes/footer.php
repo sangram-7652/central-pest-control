@@ -5,13 +5,22 @@ require_once __DIR__ . '/icons.php';
 
 $footerServices = ['Cockroach Control', 'Termite Control', 'Bed Bug Control', 'Rodent Control', 'Mosquito Control'];
 $footerLinks = [
-    ['label' => 'Home', 'href' => '#home'],
-    ['label' => 'About', 'href' => '#about'],
-    ['label' => 'Services', 'href' => '#services'],
-    ['label' => 'Why Choose Us', 'href' => '#why'],
-    ['label' => 'FAQs', 'href' => '#faqs'],
-    ['label' => 'Contact', 'href' => '#contact'],
+    ['label' => 'Home', 'href' => '/#home'],
+    ['label' => 'About', 'href' => '/#about'],
+    ['label' => 'Services', 'href' => '/#services'],
+    ['label' => 'Why Choose Us', 'href' => '/#why'],
+    ['label' => 'FAQs', 'href' => '/#faqs'],
+    ['label' => 'Contact', 'href' => '/#contact'],
 ];
+$footerTermiteLinks = [];
+if (function_exists('termite_pages')) {
+    $termitePagesAll = termite_pages();
+    foreach (TERMITE_PAGE_ORDER as $slug) {
+        if (isset($termitePagesAll[$slug])) {
+            $footerTermiteLinks[] = ['label' => $termitePagesAll[$slug]['nav_label'], 'href' => '/' . $slug . '/'];
+        }
+    }
+}
 ?>
 </main>
 
@@ -49,9 +58,17 @@ $footerLinks = [
       <h2 class="text-white font-display font-bold text-sm uppercase tracking-[0.14em]">Services</h2>
       <ul class="mt-4 space-y-2.5 text-sm">
         <?php foreach ($footerServices as $s): ?>
-          <li><a href="#services" class="hover:text-brand-amber transition-colors"><?= e($s) ?></a></li>
+          <li><a href="/#services" class="hover:text-brand-amber transition-colors"><?= e($s) ?></a></li>
         <?php endforeach; ?>
       </ul>
+      <?php if ($footerTermiteLinks): ?>
+        <h2 class="mt-6 text-white font-display font-bold text-sm uppercase tracking-[0.14em]">Termite Control</h2>
+        <ul class="mt-4 space-y-2.5 text-sm">
+          <?php foreach ($footerTermiteLinks as $l): ?>
+            <li><a href="<?= e($l['href']) ?>" class="hover:text-brand-amber transition-colors"><?= e($l['label']) ?></a></li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
     </nav>
 
     <div>
