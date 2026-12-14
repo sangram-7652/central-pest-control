@@ -27,6 +27,17 @@ php -d error_reporting=0 index.php > "$DIST/index.html"
 echo "› rendering reviews-slider preview → $DIST/reviews-preview.html"
 REQUEST_URI='/?reviews=demo' php -d error_reporting=0 -r '$_GET["reviews"]="demo"; require "index.php";' > "$DIST/reviews-preview.html"
 
+echo "› rendering termite service pages"
+for slug in \
+  pre-construction-anti-termite-treatment-jodhpur \
+  termite-piping-system-jodhpur \
+  post-construction-termite-treatment-jodhpur \
+  furniture-chaukhat-termite-treatment-jodhpur
+do
+  mkdir -p "$DIST/$slug"
+  php -d error_reporting=0 "$slug/index.php" > "$DIST/$slug/index.html"
+done
+
 echo "› copying assets"
 cp -r assets "$DIST/"
 cp robots.txt sitemap.xml site.webmanifest "$DIST/" 2>/dev/null || true
