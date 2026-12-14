@@ -74,7 +74,7 @@ function termite_pages(): array
             'intro' => 'Termite Piping System ek aisa system hai jo makaan bante samay deewaron ke saath zameen me lagaya jaata hai. Isme chhote-chhote holes wale pipes hote hain jo ek central refill point se jude hote hain. Future me jab bhi zaroorat ho, isi point se chemical daal kar poore makaan ke neeche treatment ho jaata hai – bina tile tode, bina drilling ke.',
             'hero_image' => 'termite/termite-piping-system-installation',
             'hero_alt' => 'Makaan bante samay termite piping system installation',
-            'card_image' => 'termite/termite-piping-layout-site',
+            'card_image' => 'termite/termite-piping-system-installation',
             'card_desc' => 'Makaan bante samay piping installation aur Chemical Refill.',
             'included_heading' => 'Kaise kaam karta hai',
             'included' => [
