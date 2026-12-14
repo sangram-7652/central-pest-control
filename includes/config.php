@@ -187,14 +187,6 @@ const SERVICES = [
         'desc' => 'Kitchen and bathroom treatments that target cockroach harbourage points and the cracks where they breed.',
     ],
     [
-        'slug' => 'termite-control',
-        'title' => 'Termite Control',
-        'icon' => 'termite',
-        'image' => 'service-termite-control',
-        'alt' => 'Termite mud tubes on a wall — termite control',
-        'desc' => 'Inspection of wooden fittings and structure, followed by treatment to help manage active termite activity.',
-    ],
-    [
         'slug' => 'bed-bug-control',
         'title' => 'Bed Bug Control',
         'icon' => 'bed',

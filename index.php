@@ -241,6 +241,36 @@ require __DIR__ . '/includes/header.php';
   </div>
 </section>
 
+<!-- 6b. OUR TERMITE CONTROL SERVICES -->
+<section id="termite-services" class="section bg-soft border-b border-line">
+  <div class="container-page">
+    <div class="reveal max-w-2xl">
+      <p class="eyebrow"><?= ray_mark() ?> Termite control</p>
+      <h2 class="mt-4 text-3xl sm:text-4xl leading-tight">Our Termite Control Services</h2>
+      <p class="mt-4 text-muted leading-relaxed">
+        Whether your home is being built, already built, or you just want furniture and door frames
+        protected, we have a dedicated termite treatment for it.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-5">
+      <?php foreach (TERMITE_PAGE_ORDER as $i => $termiteSlug):
+          $t = termite_pages()[$termiteSlug]; ?>
+        <a href="/<?= e($termiteSlug) ?>/" class="card card-hover reveal overflow-hidden flex flex-col" style="transition-delay:<?= $i * 60 ?>ms">
+          <div class="aspect-[16/10] bg-soft border-b border-line overflow-hidden">
+            <?= pic($t['card_image'], $t['hero_alt'], 640, 400, 'h-full w-full object-cover') ?>
+          </div>
+          <div class="p-6 flex flex-col grow">
+            <h3 class="text-lg font-bold text-ink"><?= e($t['service_name']) ?></h3>
+            <p class="mt-2 text-sm text-muted leading-relaxed grow"><?= e($t['card_desc']) ?></p>
+            <span class="link-cta mt-4 text-sm">Read More <?= icon('arrow', 'h-4 w-4') ?></span>
+          </div>
+        </a>
+      <?php endforeach; ?>
+    </div>
+  </div>
+</section>
+
 <!-- 7. FEATURED TERMITE CTA -->
 <section class="section">
   <div class="container-page">
@@ -264,6 +294,9 @@ require __DIR__ . '/includes/header.php';
             <?= icon('whatsapp', 'h-4 w-4') ?> WhatsApp Now
           </a>
         </div>
+        <a href="#termite-services" class="link-cta mt-5 !text-brand-amber">
+          Hamari termite services dekhein <?= icon('arrow', 'h-4 w-4') ?>
+        </a>
       </div>
     </div>
   </div>
