@@ -176,22 +176,6 @@ require __DIR__ . '/header.php';
 </section>
 <?php endif; ?>
 
-<?php if (!empty($termite['gallery'])): ?>
-<!-- GALLERY -->
-<section class="section !pt-0 border-t border-line">
-  <div class="container-page">
-    <h2 class="pt-10 text-2xl sm:text-3xl leading-tight">A Closer Look</h2>
-    <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      <?php foreach ($termite['gallery'] as $i => $g): ?>
-        <div class="reveal overflow-hidden rounded-xl2 border border-line aspect-[4/3]" style="transition-delay:<?= $i * 50 ?>ms">
-          <?= pic($g['image'], $g['alt'], 800, 600, 'w-full h-full object-cover') ?>
-        </div>
-      <?php endforeach; ?>
-    </div>
-  </div>
-</section>
-<?php endif; ?>
-
 <?php if (!empty($termite['benefits'])): ?>
 <!-- BENEFITS -->
 <section class="section !pt-0">

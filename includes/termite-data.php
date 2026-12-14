@@ -39,10 +39,6 @@ function termite_pages(): array
                 'Approved chemical se stage-wise treatment',
                 'Treatment record + warranty certificate',
             ],
-            'gallery' => [
-                ['image' => 'termite/plinth-anti-termite-spray', 'alt' => 'Plinth filling ke samay anti-termite spray'],
-                ['image' => 'termite/foundation-termite-treatment-rebar', 'alt' => 'Foundation par anti-termite chemical treatment'],
-            ],
             'benefits' => [
                 'Makaan ki neev se hi suraksha',
                 'Baad me drilling ka kharcha aur tod-phod nahi',
@@ -92,10 +88,6 @@ function termite_pages(): array
                 'Chemical Refill Service – future me refill ke liye alag service / AMC',
             ],
             'process' => [],
-            'gallery' => [
-                ['image' => 'termite/termite-piping-layout-site', 'alt' => 'Construction site par anti-termite piping layout'],
-                ['image' => 'termite/termite-pipe-refill-point', 'alt' => 'Termite piping system ka chemical refill point'],
-            ],
             'benefits' => [
                 'Bina tod-phod ke saalon tak re-treatment',
                 'Marble, tiles aur flooring surakshit rehti hai',
@@ -143,9 +135,6 @@ function termite_pages(): array
                 'Saaf-safai + follow-up visit',
             ],
             'video_placeholder' => 'post-construction-drill-treatment',
-            'gallery' => [
-                ['image' => 'termite/wall-floor-junction-chemical-injection', 'alt' => 'Wall-floor junction par chemical injection'],
-            ],
             'benefits' => [],
             'cross_link' => null,
             'faqs' => [
@@ -182,7 +171,6 @@ function termite_pages(): array
                 'Furniture par spray / brush treatment',
                 'Holes fill + finishing',
             ],
-            'gallery' => [],
             'benefits' => [],
             'cross_link' => [
                 'before' => 'Deemak zameen se aa rahi hai? Poore ghar ke liye ',
