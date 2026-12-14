@@ -324,3 +324,7 @@ const JODHPUR_AREAS = [
     'Sardarpura', 'Ratanada', 'Paota', 'Shastri Nagar', 'Pal Road',
     'Chopasni Road', 'Basni', 'Bhagat Ki Kothi', 'Mandore',
 ];
+
+// Termite service pages content (used by nav_links() above, the homepage
+// termite section, and the 4 dedicated termite pages).
+require_once __DIR__ . '/termite-data.php';

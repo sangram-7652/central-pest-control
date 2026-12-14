@@ -3,11 +3,17 @@ declare(strict_types=1);
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/icons.php';
 
-$canonical = site_url('/');
+// Per-page overrides: a template can set $pageTitle / $pageDescription /
+// $pageCanonical / $pageOgImage / $pageJsonLd before requiring this file.
+// The homepage leaves them unset and gets the defaults below.
+$canonical = $pageCanonical ?? site_url('/');
+$title = $pageTitle ?? SITE_TITLE;
+$description = $pageDescription ?? SITE_DESCRIPTION;
+$ogImage = $pageOgImage ?? site_url(OG_IMAGE);
 
 // LocalBusiness JSON-LD — verified fields only.
 // foundingDate (1993) is client-confirmed. No ratings / reviews / hours / pricing.
-$jsonLd = [
+$jsonLd = $pageJsonLd ?? [
     '@context' => 'https://schema.org',
     '@type' => 'PestControl',
     'name' => BUSINESS_NAME,
@@ -38,8 +44,8 @@ $jsonLd = [
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= e(SITE_TITLE) ?></title>
-<meta name="description" content="<?= e(SITE_DESCRIPTION) ?>">
+<title><?= e($title) ?></title>
+<meta name="description" content="<?= e($description) ?>">
 <link rel="canonical" href="<?= e($canonical) ?>">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#ffffff">
@@ -51,20 +57,20 @@ $jsonLd = [
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="<?= e(BUSINESS_NAME) ?>">
-<meta property="og:title" content="<?= e(SITE_TITLE) ?>">
-<meta property="og:description" content="<?= e(SITE_DESCRIPTION) ?>">
+<meta property="og:title" content="<?= e($title) ?>">
+<meta property="og:description" content="<?= e($description) ?>">
 <meta property="og:url" content="<?= e($canonical) ?>">
 <meta property="og:locale" content="en_IN">
-<meta property="og:image" content="<?= e(site_url(OG_IMAGE)) ?>">
+<meta property="og:image" content="<?= e($ogImage) ?>">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Central Pest Control (India) — pest control in Jodhpur">
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="<?= e(SITE_TITLE) ?>">
-<meta name="twitter:description" content="<?= e(SITE_DESCRIPTION) ?>">
-<meta name="twitter:image" content="<?= e(site_url(OG_IMAGE)) ?>">
+<meta name="twitter:title" content="<?= e($title) ?>">
+<meta name="twitter:description" content="<?= e($description) ?>">
+<meta name="twitter:image" content="<?= e($ogImage) ?>">
 
 <!-- Favicon -->
 <link rel="icon" href="/assets/images/favicon.ico" sizes="any">
