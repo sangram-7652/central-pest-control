@@ -4,9 +4,6 @@ declare(strict_types=1);
 require_once __DIR__ . '/includes/config.php';
 require_once __DIR__ . '/includes/icons.php';
 
-// Surface the outcome of a server-side form post (progressive enhancement path).
-$formState = $_GET['enquiry'] ?? null; // 'ok' | 'error' | null
-
 require __DIR__ . '/includes/header.php';
 ?>
 
@@ -33,10 +30,7 @@ require __DIR__ . '/includes/header.php';
       </p>
 
       <div class="hero-rise mt-7 flex flex-col sm:flex-row flex-wrap gap-3" style="animation-delay:.28s">
-        <a href="#lead-form" class="btn btn-primary" data-cta="hero-inspection">
-          <?= icon('search', 'h-4 w-4') ?> Get Free Inspection
-        </a>
-        <a href="<?= e(tel_link()) ?>" class="btn btn-outline" data-cta="hero-call">
+        <a href="<?= e(tel_link()) ?>" class="btn btn-primary" data-cta="hero-call">
           <?= icon('phone', 'h-4 w-4') ?> Call <?= e(PHONE_DISPLAY) ?>
         </a>
         <a href="<?= e(wa_link(WHATSAPP_TEXT)) ?>" target="_blank" rel="noopener" class="btn btn-wa" data-cta="hero-wa">
@@ -130,10 +124,6 @@ require __DIR__ . '/includes/header.php';
           </li>
         <?php endforeach; ?>
       </ul>
-
-      <a href="#lead-form" class="link-cta mt-7" data-cta="about-inspection">
-        Get a Free Inspection <?= icon('arrow', 'h-4 w-4') ?>
-      </a>
     </div>
 
     <div class="reveal">
@@ -230,8 +220,8 @@ require __DIR__ . '/includes/header.php';
           <div class="p-6 flex flex-col grow">
             <h3 class="text-lg font-bold text-ink"><?= e($s['title']) ?></h3>
             <p class="mt-2 text-sm text-muted leading-relaxed grow"><?= e($s['desc']) ?></p>
-            <a href="#lead-form" class="link-cta mt-4 text-sm" data-cta="service-<?= e($s['slug']) ?>">
-              Get Help <?= icon('arrow', 'h-4 w-4') ?>
+            <a href="<?= e(tel_link()) ?>" class="link-cta mt-4 text-sm" data-cta="service-<?= e($s['slug']) ?>">
+              Call Now <?= icon('arrow', 'h-4 w-4') ?>
             </a>
           </div>
         </article>
@@ -246,7 +236,6 @@ require __DIR__ . '/includes/header.php';
       <div class="flex flex-col sm:flex-row gap-3 shrink-0">
         <a href="<?= e(tel_link()) ?>" class="btn btn-primary" data-cta="services-call"><?= icon('phone', 'h-4 w-4') ?> Call Now</a>
         <a href="<?= e(wa_link(WHATSAPP_TEXT)) ?>" target="_blank" rel="noopener" class="btn btn-wa" data-cta="services-wa"><?= icon('whatsapp', 'h-4 w-4') ?> WhatsApp Now</a>
-        <a href="#lead-form" class="btn btn-outline" data-cta="services-inspection"><?= icon('search', 'h-4 w-4') ?> Get Free Inspection</a>
       </div>
     </div>
   </div>
@@ -267,14 +256,18 @@ require __DIR__ . '/includes/header.php';
           Hollow-sounding wood, mud tubes on walls, or fine wood dust near door frames are worth checking.
           Don't wait for termite damage to become a bigger property problem &mdash; contact us for an inspection.
         </p>
-        <a href="#lead-form" class="btn btn-primary mt-7" data-cta="termite-inspection">
-          <?= icon('search', 'h-4 w-4') ?> Book an Inspection
-        </a>
+        <div class="mt-7 flex flex-col sm:flex-row flex-wrap gap-3">
+          <a href="<?= e(tel_link()) ?>" class="btn btn-primary" data-cta="termite-call">
+            <?= icon('phone', 'h-4 w-4') ?> Call <?= e(PHONE_DISPLAY) ?>
+          </a>
+          <a href="<?= e(wa_link(WHATSAPP_TEXT)) ?>" target="_blank" rel="noopener" class="btn btn-wa" data-cta="termite-wa">
+            <?= icon('whatsapp', 'h-4 w-4') ?> WhatsApp Now
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </section>
-
 
 <!-- 10. WHY CHOOSE US -->
 <section id="why" class="section bg-soft border-y border-line">
@@ -332,7 +325,6 @@ require __DIR__ . '/includes/header.php';
             'title' => 'Residential Pest Control',
             'copy' => 'Keep your home comfortable and protected from common household pests.',
             'items' => ['Homes', 'Apartments', 'Villas', 'Rental Properties'],
-            'cta' => 'Residential Pest Control',
         ],
         [
             'img' => ['commercial-space', 'The interior of a busy commercial workspace', 1100, 825],
@@ -340,7 +332,6 @@ require __DIR__ . '/includes/header.php';
             'title' => 'Commercial Pest Control',
             'copy' => 'Professional pest control support for commercial properties and businesses.',
             'items' => ['Offices', 'Restaurants', 'Hotels', 'Shops', 'Warehouses', 'Institutions'],
-            'cta' => 'Commercial Pest Control',
         ],
     ];
     foreach ($split as $card): ?>
@@ -357,8 +348,8 @@ require __DIR__ . '/includes/header.php';
               <li class="text-[0.8rem] font-medium text-ink bg-white border border-line rounded-full px-3 py-1"><?= e($it) ?></li>
             <?php endforeach; ?>
           </ul>
-          <a href="#lead-form" class="link-cta mt-6" data-cta="split-<?= e(strtolower($card['eyebrow'])) ?>">
-            <?= e($card['cta']) ?> <?= icon('arrow', 'h-4 w-4') ?>
+          <a href="<?= e(tel_link()) ?>" class="link-cta mt-6" data-cta="split-<?= e(strtolower($card['eyebrow'])) ?>">
+            Call Now <?= icon('arrow', 'h-4 w-4') ?>
           </a>
         </div>
       </article>
@@ -425,10 +416,7 @@ require __DIR__ . '/includes/header.php';
       </p>
     </div>
     <div class="flex flex-col gap-3 shrink-0 w-full sm:max-w-xs lg:ml-auto">
-      <a href="#lead-form" class="btn bg-white text-brand-red hover:bg-white/90 w-full" data-cta="cta-inspection">
-        <?= icon('search', 'h-5 w-5') ?> Get Free Inspection
-      </a>
-      <a href="<?= e(tel_link()) ?>" class="btn border border-white/60 bg-transparent text-white hover:bg-white/10 w-full" data-cta="cta-call">
+      <a href="<?= e(tel_link()) ?>" class="btn bg-white text-brand-red hover:bg-white/90 w-full" data-cta="cta-call">
         <?= icon('phone', 'h-5 w-5') ?> Call <?= e(PHONE_DISPLAY) ?>
       </a>
       <a href="<?= e(wa_link(WHATSAPP_TEXT)) ?>" target="_blank" rel="noopener" class="btn bg-ink text-white hover:bg-ink-2 w-full" data-cta="cta-wa">

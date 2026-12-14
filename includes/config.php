@@ -53,30 +53,6 @@ const OG_IMAGE             = '/assets/images/og-image.jpg';
 const COPYRIGHT_YEAR       = '2026';
 
 // ----------------------------------------------------------------------------
-// Session + CSRF (used by the lead form)
-// ----------------------------------------------------------------------------
-if (session_status() === PHP_SESSION_NONE) {
-    session_set_cookie_params([
-        'lifetime' => 0,
-        'path' => '/',
-        'httponly' => true,
-        'samesite' => 'Lax',
-    ]);
-    session_start();
-}
-if (empty($_SESSION['csrf_token'])) {
-    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-}
-
-/** Validate a submitted CSRF token against the session. */
-function csrf_valid(?string $token): bool
-{
-    return is_string($token)
-        && !empty($_SESSION['csrf_token'])
-        && hash_equals($_SESSION['csrf_token'], $token);
-}
-
-// ----------------------------------------------------------------------------
 // Helpers
 // ----------------------------------------------------------------------------
 
@@ -331,7 +307,7 @@ const FAQS = [
     ],
     [
         'q' => 'How can I book a pest inspection?',
-        'a' => 'Call or WhatsApp us on ' . PHONE_DISPLAY . ', or send the enquiry form on this page with your pest problem and property type. We will get back to you about the next step.',
+        'a' => 'Call or WhatsApp us on ' . PHONE_DISPLAY . ' and tell us your pest problem and property type. We will get back to you about the next step.',
     ],
     [
         'q' => 'How can I contact Central Pest Control?',
@@ -342,12 +318,6 @@ const FAQS = [
         'a' => 'We aim to use treatment responsibly and in line with product guidance, and we will tell you about any preparation or precautions before we start. If you have specific concerns about your household, let us know when you enquire and we will talk through the options.',
     ],
 ];
-
-/** Pest problem options for the lead form. */
-const FORM_PESTS = ['Cockroaches', 'Termites', 'Bed Bugs', 'Rats / Rodents', 'Mosquitoes', 'Ants', 'Lizards', 'Wood Borers', 'Other'];
-
-/** Property type options for the lead form. */
-const FORM_PROPERTIES = ['Home', 'Apartment', 'Office', 'Shop', 'Restaurant', 'Hotel', 'Warehouse', 'Other'];
 
 /** Jodhpur areas — presented as "areas we can help across", not a coverage guarantee. */
 const JODHPUR_AREAS = [

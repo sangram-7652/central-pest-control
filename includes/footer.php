@@ -79,7 +79,7 @@ $footerLinks = [
       <p class="text-white/45">
         Pest Control Service &middot; Jodhpur, Rajasthan
         <span class="mx-1.5 text-white/20">|</span>
-        Designed by OCI DigiTech
+        Designed by <a href="https://ocidigitech.in" target="_blank" rel="noopener" class="hover:text-white transition-colors">OCI DigiTech</a>
       </p>
     </div>
   </div>
