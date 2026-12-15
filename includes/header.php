@@ -42,6 +42,13 @@ $jsonLd = $pageJsonLd ?? [
 <!doctype html>
 <html lang="en-IN">
 <head>
+<!-- Google tag (Tag Manager) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5PQC2BGW"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= e($title) ?></title>
