@@ -79,9 +79,21 @@ require __DIR__ . '/includes/header.php';
             <select id="hb-service" name="service"
                     class="w-full rounded-lg border border-line px-3.5 py-2.5 text-sm text-ink focus:border-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/15">
               <option value="" selected disabled>Service needed</option>
-              <?php foreach (SERVICES as $s): ?>
-                <option value="<?= e($s['title']) ?>"><?= e($s['title']) ?></option>
-              <?php endforeach; ?>
+              <optgroup label="Pest Control">
+                <?php foreach (SERVICES as $s): ?>
+                  <option value="<?= e($s['title']) ?>"><?= e($s['title']) ?></option>
+                <?php endforeach; ?>
+              </optgroup>
+              <?php if (function_exists('termite_pages')): ?>
+                <optgroup label="Termite Control">
+                  <?php $termitePages = termite_pages(); ?>
+                  <?php foreach (TERMITE_PAGE_ORDER as $slug): ?>
+                    <?php if (isset($termitePages[$slug])): ?>
+                      <option value="<?= e($termitePages[$slug]['nav_label']) ?>"><?= e($termitePages[$slug]['nav_label']) ?></option>
+                    <?php endif; ?>
+                  <?php endforeach; ?>
+                </optgroup>
+              <?php endif; ?>
               <option value="Not sure / General Inspection">Not sure / General Inspection</option>
             </select>
             <p class="form-error hidden mt-1 text-xs font-medium text-brand-red" data-for="f-service"></p>
