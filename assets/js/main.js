@@ -203,6 +203,71 @@
   }
 
   /* ---------------------------------------------------------------- */
+  /*  Hero booking form -> WhatsApp                                   */
+  /* ---------------------------------------------------------------- */
+  var heroForm = document.getElementById('hero-booking-form');
+  if (heroForm) {
+    var heroMessages = {
+      name: 'Please enter your name.',
+      phone: 'Please enter a valid mobile number (10–15 digits).',
+      service: 'Please choose a service.'
+    };
+
+    var heroFieldError = function (name, msg) {
+      var input = heroForm.querySelector('[name="' + name + '"]');
+      var note = heroForm.querySelector('.form-error[data-for="f-' + name + '"]');
+      if (input) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
+      if (note) {
+        note.textContent = msg || '';
+        note.classList.toggle('hidden', !msg);
+      }
+    };
+
+    var heroValidPhone = function (v) {
+      var digits = (v || '').replace(/\D/g, '');
+      return digits.length >= 10 && digits.length <= 15;
+    };
+
+    heroForm.querySelectorAll('input, select').forEach(function (el) {
+      el.addEventListener('blur', function () {
+        var key = el.name;
+        if (!heroMessages[key]) return;
+        var value = (el.value || '').trim();
+        var invalid = key === 'phone' ? !heroValidPhone(value) : value === '';
+        heroFieldError(key, invalid ? heroMessages[key] : '');
+      });
+    });
+
+    heroForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = new FormData(heroForm);
+      var ok = true;
+      ['name', 'phone', 'service'].forEach(function (key) {
+        var value = (data.get(key) || '').toString().trim();
+        var invalid = key === 'phone' ? !heroValidPhone(value) : value === '';
+        heroFieldError(key, invalid ? heroMessages[key] : '');
+        if (invalid && ok) {
+          ok = false;
+          var el = heroForm.querySelector('[name="' + key + '"]');
+          if (el) el.focus();
+        }
+      });
+      if (!ok) return;
+
+      var name = (data.get('name') || '').toString().trim();
+      var phone = (data.get('phone') || '').toString().trim();
+      var service = (data.get('service') || '').toString().trim();
+      var waNumber = heroForm.getAttribute('data-wa-number') || '919530347603';
+      var message = 'Hello Central Pest Control, I would like to book a free inspection.\n'
+        + 'Name: ' + name + '\n'
+        + 'Phone: ' + phone + '\n'
+        + 'Service: ' + service;
+
+      window.open('https://wa.me/' + waNumber + '?text=' + encodeURIComponent(message), '_blank', 'noopener');
+    });
+  }
+
+  /* ---------------------------------------------------------------- */
   /*  Lead form                                                       */
   /* ---------------------------------------------------------------- */
   var form = document.getElementById('lead-form-el');

@@ -50,17 +50,49 @@ require __DIR__ . '/includes/header.php';
     </div>
 
     <div class="hero-rise relative" style="animation-delay:.2s">
-      <div class="bracket relative">
-        <div class="overflow-hidden rounded-xl2 border border-line aspect-[16/10] sm:aspect-[16/11] lg:aspect-[10/11]">
-          <?= pic('hero-technician', 'Pest control technician treating the exterior of a home in Jodhpur', 1280, 1120, 'w-full h-full object-cover', true) ?>
+      <div class="card shadow-float p-6 sm:p-7">
+        <div class="flex items-center gap-3 mb-5">
+          <span class="icon-tile !bg-brand-red-50 !text-brand-red"><?= icon('whatsapp', 'h-5 w-5') ?></span>
+          <div>
+            <p class="font-display font-extrabold text-ink text-lg leading-tight">Book a Free Inspection</p>
+            <p class="text-xs text-muted mt-0.5">Fill in your details — we&rsquo;ll reply on WhatsApp</p>
+          </div>
         </div>
-      </div>
-      <div class="absolute -bottom-5 left-0 sm:left-6 bg-white rounded-xl shadow-float border border-line px-4 py-3 flex items-center gap-3 max-w-[15rem]">
-        <span class="icon-tile !w-10 !h-10 !bg-brand-red-50 !text-brand-red"><?= icon('phone', 'h-5 w-5') ?></span>
-        <span class="leading-tight">
-          <span class="block text-[0.7rem] font-semibold uppercase tracking-wider text-muted">Talk to us today</span>
-          <a href="<?= e(tel_link()) ?>" class="block font-display font-extrabold text-ink text-lg"><?= e(PHONE_DISPLAY) ?></a>
-        </span>
+
+        <form id="hero-booking-form" class="space-y-4" novalidate data-wa-number="<?= e(WHATSAPP_NUMBER) ?>">
+          <div>
+            <label for="hb-name" class="sr-only">Your name</label>
+            <input id="hb-name" name="name" type="text" placeholder="Your name" autocomplete="name"
+                   class="w-full rounded-lg border border-line px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/15">
+            <p class="form-error hidden mt-1 text-xs font-medium text-brand-red" data-for="f-name"></p>
+          </div>
+
+          <div>
+            <label for="hb-phone" class="sr-only">Mobile number</label>
+            <input id="hb-phone" name="phone" type="tel" placeholder="Mobile number" autocomplete="tel" inputmode="tel"
+                   class="w-full rounded-lg border border-line px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/15">
+            <p class="form-error hidden mt-1 text-xs font-medium text-brand-red" data-for="f-phone"></p>
+          </div>
+
+          <div>
+            <label for="hb-service" class="sr-only">Service needed</label>
+            <select id="hb-service" name="service"
+                    class="w-full rounded-lg border border-line px-3.5 py-2.5 text-sm text-ink focus:border-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red/15">
+              <option value="" selected disabled>Service needed</option>
+              <?php foreach (SERVICES as $s): ?>
+                <option value="<?= e($s['title']) ?>"><?= e($s['title']) ?></option>
+              <?php endforeach; ?>
+              <option value="Not sure / General Inspection">Not sure / General Inspection</option>
+            </select>
+            <p class="form-error hidden mt-1 text-xs font-medium text-brand-red" data-for="f-service"></p>
+          </div>
+
+          <button type="submit" class="btn btn-wa w-full" data-cta="hero-booking-wa">
+            <?= icon('whatsapp', 'h-4 w-4') ?> Book via WhatsApp
+          </button>
+
+          <p class="text-[0.7rem] text-muted text-center">We&rsquo;ll open WhatsApp with your details filled in &mdash; just hit send.</p>
+        </form>
       </div>
     </div>
   </div>
